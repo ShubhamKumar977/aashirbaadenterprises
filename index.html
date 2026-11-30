@@ -2,8 +2,8 @@
 <html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashirbaad Enterprises | Flagship Smartphones, 9H Glass, Armor Covers &amp; Audio — Siliguri</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ashirbaad Enterprises | Smartphones, 9H Glass, Armor Cases &amp; Audio — Siliguri</title>
 
   <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Lucide Icons -->
@@ -86,16 +86,6 @@
       scrollbar-width: none;
     }
 
-    /* Ambient Constellation Canvas */
-    #ambientCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
     /* Architectural Tech Grid Overlay */
     .cyber-grid {
       background-image:
@@ -106,23 +96,23 @@
 
     /* Glassmorphism Utilities */
     .glass-panel {
-      background: rgba(11, 17, 32, 0.72);
+      background: rgba(11, 17, 32, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .glass-card {
-      background: linear-gradient(155deg, rgba(17, 24, 39, 0.88), rgba(5, 8, 17, 0.94));
+      background: linear-gradient(155deg, rgba(17, 24, 39, 0.9), rgba(5, 8, 17, 0.96));
       backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
-    /* Kinetic Hero Split-Text Reveal */
+    /* Hero Kinetic Text Reveal */
     @keyframes clipRevealUp {
       0% {
         opacity: 0;
-        transform: translateY(105%) skewY(3deg);
+        transform: translateY(105%) skewY(2.5deg);
       }
       100% {
         opacity: 1;
@@ -133,114 +123,74 @@
     .reveal-line {
       display: block;
       opacity: 0;
-      animation: clipRevealUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: clipRevealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.32s; }
-    .delay-4 { animation-delay: 0.44s; }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.26s; }
+    .delay-4 { animation-delay: 0.36s; }
 
-    /* =======================================================
-       3D EXPLODED-VIEW HARDWARE STAGE (320vh Sticky Track)
-    ======================================================= */
-    .hardware-perspective {
-      perspective: 1650px;
+    /* 3D Hero Hardware Stage */
+    .hero-3d-stage {
+      perspective: 1400px;
       transform-style: preserve-3d;
     }
 
-    .hardware-assembly {
+    .hero-3d-rig {
       position: relative;
-      width: 248px;
-      height: 496px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+
+    .hero-float-layer {
       transform-style: preserve-3d;
       will-change: transform;
     }
 
-    @media (min-width: 640px) {
-      .hardware-assembly {
-        width: 276px;
-        height: 552px;
-      }
-    }
-
-    .hw-layer {
-      position: absolute;
-      inset: 0;
-      border-radius: 42px;
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-      transition: box-shadow 0.3s ease;
-    }
-
-    /* Laser Grid Sheen on Tempered Glass */
-    .laser-glass-grid {
-      background-image:
-        linear-gradient(rgba(34, 211, 238, 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.16) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-
-    @keyframes scanSweep {
+    @keyframes glassScan {
       0%, 100% { transform: translateY(-100%); }
-      50% { transform: translateY(220%); }
+      50% { transform: translateY(230%); }
     }
-    .glass-scanline {
-      animation: scanSweep 3.8s ease-in-out infinite;
-    }
-
-    /* Carbon Fiber Pattern for Armor Cover */
-    .carbon-weave {
-      background-color: #090d16;
-      background-image:
-        radial-gradient(#1e293b 15%, transparent 16%),
-        radial-gradient(#1e293b 15%, transparent 16%);
-      background-size: 10px 10px;
-      background-position: 0 0, 5px 5px;
+    .scan-beam {
+      animation: glassScan 3.6s ease-in-out infinite;
     }
 
-    /* =======================================================
-       DUAL-TRACK VELOCITY MARQUEE
-    ======================================================= */
+    /* Dual-Track Kinetic Marquee */
     @keyframes marqueeLeft {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
     }
-
     @keyframes marqueeRight {
       0% { transform: translate3d(-50%, 0, 0); }
       100% { transform: translate3d(0, 0, 0); }
     }
-
-    .marquee-track-left {
+    .marquee-left {
       display: flex;
       width: max-content;
-      animation: marqueeLeft 32s linear infinite;
+      animation: marqueeLeft 30s linear infinite;
     }
-
-    .marquee-track-right {
+    .marquee-right {
       display: flex;
       width: max-content;
-      animation: marqueeRight 36s linear infinite;
+      animation: marqueeRight 34s linear infinite;
     }
-
-    .marquee-wrapper:hover .marquee-track-left,
-    .marquee-wrapper:hover .marquee-track-right {
+    .marquee-wrap:hover .marquee-left,
+    .marquee-wrap:hover .marquee-right {
       animation-play-state: paused;
     }
 
-    /* =======================================================
-       3D CURSOR SPOTLIGHT & SPRING REVEAL PRODUCT CARDS
-    ======================================================= */
+    /* Product Card Scroll Reveal & 3D Spotlight Tilt */
     .product-card-3d {
       position: relative;
       transform-style: preserve-3d;
       opacity: 0;
-      transform: translateY(38px) scale(0.96);
+      transform: translateY(32px) scale(0.97);
       transition:
-        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
     .product-card-3d.in-view {
@@ -249,7 +199,7 @@
     }
 
     .product-card-3d.is-tilting {
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card-glare {
@@ -258,11 +208,11 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
       background: radial-gradient(
-        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
         rgba(34, 211, 238, 0.16),
-        rgba(59, 130, 246, 0.06) 40%,
+        rgba(59, 130, 246, 0.05) 45%,
         transparent 75%
       );
       z-index: 2;
@@ -272,36 +222,32 @@
       opacity: 1;
     }
 
-    /* Drawer Slide Animation */
-    @keyframes drawerSlideIn {
+    /* Drawer & Bottom-Sheet Transitions */
+    @keyframes drawerSlideRight {
       from { transform: translateX(100%); }
       to { transform: translateX(0); }
     }
-    .animate-drawer {
-      animation: drawerSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
     }
 
-    /* Floating Pulse */
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      70% { transform: scale(1.35); opacity: 0; }
-      100% { transform: scale(1.35); opacity: 0; }
+    .animate-drawer {
+      animation: sheetSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .pulse-ring::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: inherit;
-      border: 1.5px solid #10B981;
-      animation: pulseRing 2.2s infinite;
+    @media (min-width: 640px) {
+      .animate-drawer {
+        animation: drawerSlideRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+
+    .safe-pb {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-neon selection:text-obsidian">
-  <!-- Ambient HTML5 Canvas Particle Constellation -->
-  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
-
-  <!-- 1. Top Neon Scroll-Velocity Progress Bar -->
+<body class="antialiased selection:bg-cyan-neon selection:text-obsidian pb-24 md:pb-0">
+  <!-- 1. Top Scroll-Progress Neon Bar -->
   <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-white/5 pointer-events-none">
     <div
       id="scrollProgressBeam"
@@ -310,7 +256,7 @@
   </div>
 
   <!-- Top Store & COD Strip -->
-  <div class="relative z-30 bg-space/90 border-b border-white/10 text-[11px] sm:text-xs py-2 px-4 backdrop-blur-md">
+  <div class="relative z-30 bg-space/95 border-b border-white/10 text-[11px] sm:text-xs py-2 px-4 backdrop-blur-md">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-slate-300">
         <span class="inline-flex h-2 w-2 rounded-full bg-emerald-cod"></span>
@@ -325,31 +271,29 @@
           Aanchal, Champasari, Siliguri
         </span>
         <span class="text-slate-600">|</span>
-        <span class="text-emerald-cod font-semibold">+91 87248 06178</span>
+        <a href="tel:+918724806178" class="text-emerald-cod font-semibold hover:underline">+91 87248 06178</a>
       </div>
     </div>
   </div>
 
-  <!-- Floating Glassmorphic Navbar (Compresses & Glows on Scroll) -->
-  <header id="mainNavbar" class="sticky top-0 z-40 transition-all duration-300 py-3 px-3 sm:px-6">
+  <!-- 2. Glassmorphic Sticky Navbar -->
+  <header id="mainNavbar" class="sticky top-0 z-40 transition-all duration-300 py-2.5 px-3 sm:px-6">
     <div
       id="navbarInner"
-      class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4 transition-all duration-300"
+      class="max-w-7xl mx-auto glass-panel rounded-2xl px-3.5 sm:px-6 h-16 flex items-center justify-between gap-3 transition-all duration-300"
     >
       <!-- Brand Identity -->
-      <a href="#hero" class="flex items-center gap-3 group shrink-0">
-        <div
-          class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cobalt to-cyan-neon p-[1px] shadow-neon"
-        >
-          <div class="w-full h-full rounded-[11px] bg-obsidian flex items-center justify-center group-hover:bg-space transition-colors">
-            <i data-lucide="cpu" class="w-5 h-5 text-cyan-light group-hover:rotate-90 transition-transform duration-500"></i>
+      <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cobalt to-cyan-neon p-[1px] shadow-neon">
+          <div class="w-full h-full rounded-[11px] bg-obsidian flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5 text-cyan-light group-hover:rotate-12 transition-transform"></i>
           </div>
         </div>
         <div>
-          <span class="block font-display text-base sm:text-xl font-bold tracking-tight text-white leading-none">
+          <span class="block font-display text-sm sm:text-lg font-bold tracking-tight text-white leading-none">
             ASHIRBAAD <span class="text-cyan-light">ENTERPRISES</span>
           </span>
-          <span class="block font-mono text-[10px] sm:text-[11px] text-slate-400 mt-1 tracking-wider uppercase">
+          <span class="block font-mono text-[10px] text-slate-400 mt-1 tracking-wider uppercase">
             Aanchal • Champasari • Siliguri
           </span>
         </div>
@@ -357,38 +301,31 @@
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
-        <a href="#hero" class="hover:text-cyan-light transition-colors">Overview</a>
-        <a href="#hardware-stage" class="hover:text-cyan-light transition-colors flex items-center gap-1.5">
-          <span>3D Anatomy</span>
-          <span class="px-1.5 py-0.5 text-[9px] font-mono uppercase rounded bg-cyan-neon/15 text-cyan-light border border-cyan-neon/30">
-            Scroll
-          </span>
-        </a>
+        <a href="#hero" class="hover:text-cyan-light transition-colors">Showcase</a>
         <a href="#catalog" class="hover:text-cyan-light transition-colors">Store Catalog</a>
-        <a href="#cod-journey" class="hover:text-cyan-light transition-colors">COD Flow</a>
+        <a href="#cod-journey" class="hover:text-cyan-light transition-colors">How COD Works</a>
         <a href="#location" class="hover:text-cyan-light transition-colors">Visit Store</a>
       </nav>
 
-      <!-- Search & Cart Button -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Live Search & Header Cart Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
         <div class="relative hidden md:block w-56 xl:w-64">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             type="text"
             id="navSearchInput"
-            placeholder="Search 5G, covers, JBL..."
+            placeholder="Search 5G, covers, glass, JBL..."
             aria-label="Search products"
-            class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-obsidian/80 border border-white/10 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon focus:ring-2 focus:ring-cyan-neon/20 transition-all"
+            class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-obsidian/90 border border-white/10 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon transition-all"
           />
         </div>
 
-        <!-- Header Cart Trigger (Target for Flying Orb) -->
         <button
           id="headerCartBtn"
           type="button"
           onclick="toggleCartDrawer(true)"
           aria-label="Open COD Cart"
-          class="relative inline-flex items-center gap-2.5 bg-gradient-to-r from-cobalt-dark to-cobalt hover:from-cobalt hover:to-cyan-neon text-white px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-neon transition-all active:scale-95 cursor-pointer"
+          class="relative inline-flex items-center gap-2 bg-gradient-to-r from-cobalt-dark to-cobalt hover:from-cobalt hover:to-cyan-neon hover:text-obsidian text-white px-3.5 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-neon transition-all active:scale-95 cursor-pointer"
         >
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span class="hidden sm:inline">COD Cart</span>
@@ -400,7 +337,6 @@
           </span>
         </button>
 
-        <!-- Mobile Menu Toggle -->
         <button
           type="button"
           onclick="toggleMobileMenu()"
@@ -412,7 +348,7 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
+    <!-- Mobile Search & Quick Jump Menu -->
     <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-2xl p-4 space-y-3">
       <div class="relative md:hidden">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -420,470 +356,212 @@
           type="text"
           id="mobileSearchInput"
           placeholder="Search phones, 9H glass, covers..."
-          class="w-full pl-10 pr-4 py-2.5 text-sm bg-obsidian/90 border border-white/10 rounded-xl text-white focus:outline-none focus:border-cyan-neon"
+          class="w-full pl-10 pr-4 py-2.5 text-base bg-obsidian/90 border border-white/10 rounded-xl text-white focus:outline-none focus:border-cyan-neon"
         />
       </div>
       <div class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-200">
-        <a href="#hero" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-white/10">Overview</a>
-        <a href="#hardware-stage" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-white/10 text-cyan-light">
-          3D Hardware Stage
-        </a>
-        <a href="#catalog" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-white/10">Store Catalog</a>
-        <a href="#cod-journey" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-white/10">COD Flow</a>
-        <a href="#location" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-white/10 col-span-2">
-          Visit Aanchal, Champasari Store
-        </a>
+        <a href="#catalog" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10">Store Catalog</a>
+        <a href="#cod-journey" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10">How COD Works</a>
+        <a href="#location" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10">Aanchal Store</a>
+        <button
+          type="button"
+          onclick="toggleMobileMenu(); handleWhatsAppCTA();"
+          class="px-3 py-2.5 rounded-xl bg-emerald-cod/20 text-emerald-cod text-left font-bold"
+        >
+          WhatsApp Chat
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- 2. HERO SECTION WITH DUAL OPPOSITE-AXIS GIANT PARALLAX TYPOGRAPHY -->
-  <section id="hero" class="relative z-10 min-h-[90vh] flex items-center pt-6 pb-20 lg:pt-12 lg:pb-28 overflow-hidden cyber-grid">
-    <!-- Atmospheric Glows -->
-    <div class="absolute top-1/4 -left-32 w-[480px] h-[480px] bg-cobalt/20 rounded-full blur-[140px] pointer-events-none"></div>
-    <div class="absolute bottom-10 -right-32 w-[460px] h-[460px] bg-cyan-neon/15 rounded-full blur-[140px] pointer-events-none"></div>
+  <!-- 3. HERO SECTION WITH 3D INTERACTIVE FLOATING HARDWARE SHOWCASE -->
+  <section id="hero" class="relative pt-6 pb-16 lg:pt-12 lg:pb-24 overflow-hidden cyber-grid">
+    <div class="absolute top-1/4 -left-32 w-[440px] h-[440px] bg-cobalt/20 rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="absolute bottom-0 -right-32 w-[420px] h-[420px] bg-cyan-neon/15 rounded-full blur-[130px] pointer-events-none"></div>
 
-    <!-- Giant Opposite-Axis Background Parallax Words -->
+    <!-- Opposite-Axis Background Parallax Words -->
     <div
       aria-hidden="true"
-      class="pointer-events-none select-none absolute inset-0 flex flex-col justify-between py-10 overflow-hidden opacity-[0.045]"
+      class="pointer-events-none select-none absolute inset-0 flex flex-col justify-between py-6 overflow-hidden opacity-[0.04]"
     >
       <div
         id="parallaxWordTop"
-        class="font-display font-bold text-[20vw] leading-none tracking-tighter text-white whitespace-nowrap will-change-transform"
+        class="font-display font-bold text-[19vw] leading-none tracking-tighter text-white whitespace-nowrap will-change-transform"
       >
         ASHIRBAAD
       </div>
       <div
         id="parallaxWordBottom"
-        class="font-display font-bold text-[20vw] leading-none tracking-tighter text-cyan-neon whitespace-nowrap self-end will-change-transform"
+        class="font-display font-bold text-[19vw] leading-none tracking-tighter text-cyan-neon whitespace-nowrap self-end will-change-transform"
       >
         SILIGURI
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        <!-- Left Kinetic Copy -->
-        <div class="lg:col-span-7 space-y-7">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Copy & Instant Mobile CTAs -->
+        <div class="lg:col-span-7 space-y-6">
           <div class="overflow-hidden">
-            <div class="reveal-line delay-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-cyan-neon/30 text-xs sm:text-sm font-mono text-cyan-light">
-              <span class="relative flex h-2.5 w-2.5">
+            <div class="reveal-line delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-cyan-neon/30 text-xs font-mono text-cyan-light">
+              <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-cod opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-cod"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-cod"></span>
               </span>
-              <span>SILIGURI EXPRESS COD • AANCHAL, CHAMPASARI</span>
+              <span>AANCHAL, CHAMPASARI, SILIGURI • EXPRESS COD</span>
             </div>
           </div>
 
-          <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.15rem] font-bold leading-[1.05] tracking-tight">
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[3.9rem] font-bold leading-[1.06] tracking-tight">
             <span class="overflow-hidden block">
-              <span class="reveal-line delay-1 text-white">Next-Gen Mobiles,</span>
+              <span class="reveal-line delay-1 text-white">Flagship Mobiles,</span>
             </span>
             <span class="overflow-hidden block">
               <span class="reveal-line delay-2 bg-gradient-to-r from-cobalt-glow via-cyan-light to-emerald-cod bg-clip-text text-transparent">
-                Armor &amp; Sonic Gear.
+                9H Glass &amp; Armor Gear.
               </span>
             </span>
             <span class="overflow-hidden block">
-              <span class="reveal-line delay-3 text-slate-200 text-3xl sm:text-5xl mt-1">
-                Zero Advance. 100% COD.
+              <span class="reveal-line delay-3 text-slate-200 text-2xl sm:text-4xl mt-1.5">
+                Order in 2 Taps. Pay on Delivery.
               </span>
             </span>
           </h1>
 
           <div class="overflow-hidden">
-            <p class="reveal-line delay-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              Welcome to <strong class="text-white">Ashirbaad Enterprises</strong> in
-              <strong class="text-cyan-light">Aanchal, Champasari, Siliguri</strong>. Explore sealed-box 5G smartphones, 9H sapphire tempered glass, MagSafe carbon cases, and wireless bass speakers—delivered to your doorstep with direct WhatsApp Cash on Delivery.
+            <p class="reveal-line delay-4 text-sm sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+              Your trusted mobile &amp; accessories hub at <strong class="text-white">Aanchal, Champasari, Siliguri</strong>. Shop sealed-box 5G smartphones, anti-spy tempered glass, MagSafe carbon covers, and wireless speakers—sent straight to WhatsApp with <strong class="text-emerald-cod">100% Cash on Delivery</strong>.
             </p>
           </div>
 
-          <!-- Primary CTAs -->
-          <div class="reveal-line delay-4 flex flex-wrap items-center gap-4 pt-1">
-            <a
-              href="#hardware-stage"
-              class="group inline-flex items-center gap-3 bg-gradient-to-r from-cobalt to-cyan-neon text-obsidian font-bold px-7 py-4 rounded-2xl shadow-cyanGlow hover:brightness-110 transition-all hover:-translate-y-0.5"
-            >
-              <span>Experience 3D Hardware Scroll</span>
-              <i data-lucide="arrow-down" class="w-5 h-5 group-hover:translate-y-1 transition-transform"></i>
-            </a>
-
+          <div class="reveal-line delay-4 flex flex-wrap items-center gap-3.5 pt-1">
             <a
               href="#catalog"
-              class="inline-flex items-center gap-2.5 glass-panel hover:border-cyan-neon/50 text-white font-semibold px-6 py-4 rounded-2xl transition-all hover:-translate-y-0.5"
+              class="inline-flex items-center gap-2.5 bg-gradient-to-r from-cobalt to-cyan-neon text-obsidian font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-cyanGlow hover:brightness-110 transition-all active:scale-95"
             >
-              <i data-lucide="grid" class="w-4 h-4 text-cyan-light"></i>
-              <span>Browse 15+ Products</span>
+              <i data-lucide="zap" class="w-5 h-5"></i>
+              <span>Shop &amp; Quick COD</span>
             </a>
 
             <button
               type="button"
               onclick="handleWhatsAppCTA()"
-              class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-cod hover:text-emerald-300 px-3 py-2 cursor-pointer transition-colors"
+              class="inline-flex items-center gap-2.5 glass-panel hover:border-emerald-cod/50 text-white font-semibold text-sm sm:text-base px-5 py-4 rounded-2xl transition-all cursor-pointer"
             >
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>Direct WhatsApp</span>
+              <i data-lucide="message-circle" class="w-5 h-5 text-emerald-cod"></i>
+              <span>WhatsApp: +91 87248 06178</span>
             </button>
           </div>
 
-          <!-- Siliguri Locality Chips -->
-          <div class="pt-2 flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mr-1">Same-Day COD Zones:</span>
-            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Aanchal &amp; Champasari</span>
-            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Pradhan Nagar</span>
-            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Sevoke Road</span>
-            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Matigara</span>
-            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Hakim Para</span>
-            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Bagdogra</span>
+          <!-- Siliguri Delivery Zones -->
+          <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Same-Day COD:</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Aanchal &amp; Champasari</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Pradhan Nagar</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Sevoke Road</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Matigara</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Hakim Para</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Bagdogra</span>
           </div>
         </div>
 
-        <!-- Right Interactive Hero Telemetry Card -->
-        <div class="lg:col-span-5 relative">
-          <div
-            id="heroShowcaseCard"
-            class="relative rounded-[32px] glass-card p-5 sm:p-6 shadow-glass border border-white/15 overflow-hidden group"
-          >
-            <div class="relative rounded-2xl overflow-hidden aspect-[4/4.2] bg-space">
-              <img
-                src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1000&q=80"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x840/0B1120/22D3EE?text=Ashirbaad+Enterprises+Siliguri';"
-                alt="Flagship 5G Smartphone Showcase at Ashirbaad Enterprises"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
-
-              <!-- Top Floating Coordinates Badge -->
-              <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full glass-panel font-mono text-[11px] text-cyan-light">
-                  26.7465° N, 88.4239° E
-                </span>
-                <span class="px-3 py-1 rounded-full bg-emerald-cod text-obsidian font-mono font-bold text-[11px]">
-                  COD VERIFIED
-                </span>
-              </div>
-
-              <!-- Bottom Interactive HUD Card -->
-              <div class="absolute bottom-4 left-4 right-4 glass-panel p-4 rounded-2xl border border-white/15">
-                <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-cyan-neon/15 border border-cyan-neon/30 text-cyan-light flex items-center justify-center shrink-0">
-                      <i data-lucide="shield-check" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                      <p class="font-display font-bold text-white text-sm sm:text-base">
-                        Sealed-Box &amp; Custom Fit Guarantee
-                      </p>
-                      <p class="text-xs text-slate-300 mt-0.5">
-                        Inspect at your door in Siliguri • Pay cash or UPI
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href="#catalog"
-                    aria-label="Shop now"
-                    class="w-10 h-10 rounded-xl bg-cobalt text-white flex items-center justify-center hover:bg-cyan-neon hover:text-obsidian transition-colors shrink-0"
-                  >
-                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       3. CINEMA-GRADE 320vh STICKY 3D EXPLODED-VIEW HARDWARE STAGE
-       "Anatomy of Protection & Power"
-  ========================================================================== -->
-  <section id="hardware-stage" class="relative z-10 h-[320vh] bg-gradient-to-b from-obsidian via-space to-obsidian">
-    <!-- 100vh Sticky Viewport Container -->
-    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6 lg:px-8 cyber-grid">
-      <!-- Ambient Radial Spotlight behind 3D Assembly -->
-      <div
-        id="stageGlowAura"
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full bg-cobalt/20 blur-[120px] pointer-events-none transition-colors duration-500"
-      ></div>
-
-      <!-- Top Stage Header & Scroll Depth Telemetry -->
-      <div class="max-w-7xl mx-auto w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-12 sm:pt-14 relative z-20">
-        <div>
-          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-light block">
-            Interactive Scroll Choreography • 3D Hardware Dissection
-          </span>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mt-0.5">
-            Anatomy of Protection &amp; Power
-          </h2>
-        </div>
-
-        <!-- Live Scroll-Depth Telemetry Bar -->
-        <div class="glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-4 self-start sm:self-auto">
-          <div>
-            <span class="block font-mono text-[10px] text-slate-400 uppercase">Scroll Depth</span>
-            <span id="stagePercentLabel" class="font-mono text-sm font-bold text-cyan-light">00%</span>
-          </div>
-          <div class="w-28 sm:w-36 h-2 bg-white/10 rounded-full overflow-hidden">
+        <!-- Right 3D Interactive Floating Hardware Showcase (Scroll Parallax + Cursor Tilt) -->
+        <div class="lg:col-span-5 flex items-center justify-center hero-3d-stage py-4">
+          <div id="hero3dRig" class="hero-3d-rig relative w-[290px] sm:w-[340px] h-[390px] sm:h-[430px] flex items-center justify-center">
+            <!-- Layer 1 (Back): MagSafe Carbon Armor Case -->
             <div
-              id="stageProgressBar"
-              class="h-full bg-gradient-to-r from-cobalt via-cyan-neon to-emerald-cod transition-all duration-75"
-              style="width: 0%"
-            ></div>
-          </div>
-          <span id="stagePhaseBadge" class="font-mono text-[10px] px-2 py-1 rounded bg-cobalt/20 text-cobalt-glow border border-cobalt/30">
-            01 / 04
-          </span>
-        </div>
-      </div>
-
-      <!-- Center 3D Assembly & Synchronized Left/Right HUD Callouts -->
-      <div class="max-w-7xl mx-auto w-full flex-1 grid lg:grid-cols-12 items-center gap-4 relative z-20 my-auto">
-        <!-- LEFT HUD CALLOUTS (Stages 0 & 2) -->
-        <div class="lg:col-span-4 order-2 lg:order-1 relative min-h-[145px] sm:min-h-[175px] flex items-center">
-          <!-- Callout 0: Flagship 5G Smartphones (0 - 25%) -->
-          <div
-            id="hudStage0"
-            class="hud-card w-full glass-panel p-5 rounded-3xl border border-cobalt/40 shadow-neon transition-all duration-300"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] text-cobalt-glow uppercase tracking-wider">Layer 03 • Core Device</span>
-              <span class="font-mono text-xs text-emerald-cod font-bold">5G SEALED BOX</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-white">Flagship 5G Smartphones</h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-              Samsung Galaxy A55, Redmi Note 13 Pro+, Nothing Phone (2a) &amp; iPhone 15 with official GST warranty and doorstep COD in Siliguri.
-            </p>
-            <button
-              type="button"
-              onclick="jumpToCategory('Smartphones')"
-              class="mt-3.5 inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-light hover:text-white cursor-pointer"
+              id="heroLayerCase"
+              class="hero-float-layer absolute -left-2 sm:-left-6 top-8 w-44 sm:w-48 h-72 sm:h-80 rounded-[32px] bg-gradient-to-br from-slate-800 to-obsidian border-2 border-slate-600/70 shadow-2xl p-4 flex flex-col justify-between"
+              style="transform: translateZ(-35px) rotate(-8deg);"
             >
-              <span>EXPLORE SMARTPHONES</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-
-          <!-- Callout 2: Shockproof MagSafe Armor Covers (50 - 75%) -->
-          <div
-            id="hudStage2"
-            class="hud-card hidden opacity-0 w-full glass-panel p-5 rounded-3xl border border-emerald-cod/40 shadow-glass transition-all duration-300"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] text-emerald-cod uppercase tracking-wider">Layer 04 • Rear Chassis</span>
-              <span class="font-mono text-xs text-slate-300">MAGSAFE N52</span>
+              <div class="flex justify-between items-center">
+                <span class="font-mono text-[9px] text-cyan-light bg-cyan-neon/10 px-2 py-0.5 rounded">ARMOR CASE</span>
+                <span class="w-2 h-2 rounded-full bg-cyan-neon"></span>
+              </div>
+              <div class="mx-auto w-24 h-24 rounded-full border-[4px] border-cyan-neon/75 shadow-[0_0_20px_rgba(6,182,212,0.45)] flex items-center justify-center">
+                <span class="font-mono text-[8px] text-cyan-light tracking-widest">MAGSAFE</span>
+              </div>
+              <span class="font-mono text-[9px] text-slate-400 text-center">DROP-TESTED SHOCKPROOF</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white">Carbon Armor &amp; Silicone Covers</h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-              Air-cushion corner drop protection, anti-yellowing crystal clear MagSafe rings &amp; microfiber liquid silicone cases for 200+ models.
-            </p>
-            <button
-              type="button"
-              onclick="jumpToCategory('Phone Covers')"
-              class="mt-3.5 inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-cod hover:text-white cursor-pointer"
-            >
-              <span>EXPLORE PHONE COVERS</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
 
-        <!-- CENTER 3D EXPLODED HARDWARE ASSEMBLY -->
-        <div class="lg:col-span-4 order-1 lg:order-2 flex items-center justify-center hardware-perspective py-2">
-          <div id="hardwareAssembly" class="hardware-assembly">
-            <!-- LAYER 4 (BACK): Shockproof MagSafe Carbon Armor Cover -->
+            <!-- Layer 2 (Center): Flagship 5G Smartphone -->
             <div
-              id="hwBackCover"
-              class="hw-layer carbon-weave border-2 border-slate-600/70 shadow-2xl flex flex-col items-center justify-between p-5"
+              id="heroLayerPhone"
+              class="hero-float-layer relative z-10 w-52 sm:w-56 h-[350px] sm:h-[385px] rounded-[36px] bg-gradient-to-b from-slate-900 via-obsidian to-slate-950 border-[3px] border-slate-400/75 shadow-[0_25px_60px_rgba(0,0,0,0.9)] p-3.5 flex flex-col justify-between overflow-hidden"
+              style="transform: translateZ(20px);"
             >
-              <div class="w-full flex justify-between items-start">
-                <div class="w-16 h-20 rounded-2xl border-2 border-cyan-neon/50 bg-obsidian/80 flex items-center justify-center">
-                  <span class="font-mono text-[9px] text-cyan-light text-center leading-tight">CAMERA<br />BUMPER</span>
-                </div>
-                <span class="font-mono text-[9px] px-2 py-0.5 rounded bg-white/10 text-slate-300">ARMOR-X</span>
+              <div class="mx-auto w-16 h-3.5 rounded-full bg-black border border-white/10 flex items-center justify-end px-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cobalt-glow"></span>
               </div>
 
-              <!-- Glowing MagSafe Magnetic Ring -->
-              <div class="relative w-28 h-28 rounded-full border-[5px] border-cyan-neon/80 shadow-[0_0_25px_rgba(6,182,212,0.55)] flex flex-col items-center justify-center">
-                <div class="w-1.5 h-5 bg-cyan-neon/80 rounded-full translate-y-14"></div>
-                <span class="font-mono text-[9px] text-cyan-light tracking-widest">MAGSAFE</span>
-              </div>
-
-              <span class="font-mono text-[10px] text-slate-400 tracking-widest uppercase">
-                Carbon Shockproof Shell
-              </span>
-            </div>
-
-            <!-- LAYER 3 (CORE): Flagship 5G Smartphone Body -->
-            <div
-              id="hwCorePhone"
-              class="hw-layer bg-gradient-to-b from-slate-900 via-obsidian to-slate-950 border-[3px] border-slate-400/70 shadow-[0_25px_60px_rgba(0,0,0,0.9)] p-3 flex flex-col justify-between overflow-hidden"
-            >
-              <!-- Dynamic Island / Front Camera -->
-              <div class="mx-auto w-20 h-4 rounded-full bg-black border border-white/10 flex items-center justify-end px-2">
-                <span class="w-2 h-2 rounded-full bg-cobalt-glow"></span>
-              </div>
-
-              <!-- Live Animated Screen Telemetry -->
-              <div class="my-auto space-y-3 px-2 text-center">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cobalt/20 border border-cobalt/40 font-mono text-[10px] text-cyan-light">
+              <div class="my-auto text-center space-y-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cobalt/20 border border-cobalt/40 font-mono text-[9px] text-cyan-light">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-cod animate-ping"></span>
-                  5G ULTRA • 120Hz AMOLED
-                </div>
-                <div class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  ASHIRBAAD
-                </div>
-                <p class="font-mono text-[10px] text-slate-400">
-                  AANCHAL • CHAMPASARI • SILIGURI
-                </p>
-
-                <!-- Mini Audio/Power Equalizer Bars -->
-                <div class="flex items-end justify-center gap-1.5 h-8 pt-2">
-                  <span class="w-1.5 h-4 bg-cobalt rounded-full animate-pulse"></span>
-                  <span class="w-1.5 h-7 bg-cyan-neon rounded-full animate-bounce"></span>
-                  <span class="w-1.5 h-5 bg-emerald-cod rounded-full animate-pulse"></span>
-                  <span class="w-1.5 h-8 bg-cyan-light rounded-full animate-bounce"></span>
-                  <span class="w-1.5 h-4 bg-cobalt rounded-full animate-pulse"></span>
-                </div>
-              </div>
-
-              <!-- Bottom Screen Bar -->
-              <div class="space-y-2">
-                <div class="glass-panel rounded-xl p-2 flex items-center justify-between text-[10px] font-mono">
-                  <span class="text-slate-400">COD STATUS</span>
-                  <span class="text-emerald-cod font-bold">READY TO DISPATCH</span>
-                </div>
-                <div class="mx-auto w-24 h-1 rounded-full bg-white/40"></div>
-              </div>
-            </div>
-
-            <!-- LAYER 2: Precision CNC Metal Camera Lens Protector Ring -->
-            <div
-              id="hwCameraRing"
-              class="hw-layer pointer-events-none flex items-start justify-start p-5"
-            >
-              <div class="w-20 h-24 rounded-2xl border-2 border-amber-400/90 bg-slate-900/75 backdrop-blur-xs shadow-[0_0_25px_rgba(251,191,36,0.45)] p-2 flex flex-col justify-between items-center">
-                <div class="w-7 h-7 rounded-full border-2 border-cyan-light bg-obsidian flex items-center justify-center">
-                  <div class="w-3 h-3 rounded-full bg-cobalt/60"></div>
-                </div>
-                <div class="w-7 h-7 rounded-full border-2 border-cyan-light bg-obsidian flex items-center justify-center">
-                  <div class="w-3 h-3 rounded-full bg-emerald-cod/60"></div>
-                </div>
-                <span class="font-mono text-[7px] text-amber-300 uppercase">CNC LENS</span>
-              </div>
-            </div>
-
-            <!-- LAYER 1 (FRONT): 9H Sapphire Tempered Glass Shield -->
-            <div
-              id="hwTemperedGlass"
-              class="hw-layer laser-glass-grid border-2 border-cyan-light/85 bg-cyan-neon/10 backdrop-blur-[2px] shadow-[0_0_35px_rgba(34,211,238,0.35)] overflow-hidden flex flex-col justify-between p-4"
-            >
-              <div class="glass-scanline w-full h-14 bg-gradient-to-b from-transparent via-cyan-light/40 to-transparent"></div>
-              <div class="my-auto text-center">
-                <span class="px-3 py-1 rounded-full bg-obsidian/85 border border-cyan-light/60 font-mono text-[10px] font-bold text-cyan-light tracking-widest">
-                  9H SAPPHIRE GLASS
+                  5G SEALED BOX
                 </span>
+                <div class="font-display text-2xl font-bold text-white tracking-tight">ASHIRBAAD</div>
+                <p class="font-mono text-[9px] text-slate-400">CHAMPASARI • SILIGURI</p>
+                <div class="pt-2">
+                  <img
+                    src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=500&q=80"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x300/0B1120/22D3EE?text=5G+Flagship';"
+                    alt="5G Smartphone"
+                    class="w-full h-28 object-cover rounded-2xl border border-white/10"
+                  />
+                </div>
               </div>
-              <div class="flex justify-between font-mono text-[9px] text-cyan-light/90">
-                <span>OLEOPHOBIC</span>
-                <span>0.33MM EDGE</span>
+
+              <div class="glass-panel rounded-xl p-2 flex items-center justify-between font-mono text-[9px]">
+                <span class="text-slate-400">SILIGURI COD</span>
+                <span class="text-emerald-cod font-bold">FREE &gt; ₹499</span>
               </div>
             </div>
 
-            <!-- LAYER 5 (ORBIT LEFT): Wireless 360° Bass Speaker Pod -->
+            <!-- Layer 3 (Front Top-Right): 9H Sapphire Tempered Glass -->
             <div
-              id="hwOrbitSpeaker"
-              class="opacity-0 pointer-events-none absolute -left-10 sm:-left-16 bottom-8 w-28 sm:w-32 p-3 rounded-2xl glass-panel border border-cyan-neon/50 shadow-cyanGlow flex flex-col items-center text-center"
+              id="heroLayerGlass"
+              class="hero-float-layer absolute -right-2 sm:-right-7 top-4 z-20 w-36 sm:w-40 p-3 rounded-2xl glass-panel border border-cyan-light/60 shadow-cyanGlow overflow-hidden"
+              style="transform: translateZ(55px) rotate(6deg);"
             >
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cobalt to-cyan-neon text-obsidian flex items-center justify-center mb-1.5">
-                <i data-lucide="speaker" class="w-6 h-6"></i>
+              <div class="scan-beam absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-cyan-light/30 to-transparent pointer-events-none"></div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-cyan-neon/20 text-cyan-light flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-xs text-white leading-tight">9H Sapphire Glass</p>
+                  <p class="font-mono text-[9px] text-cyan-light mt-0.5">28° Anti-Spy • OG</p>
+                </div>
               </div>
-              <span class="font-display font-bold text-xs text-white">360° Bass Audio</span>
-              <span class="font-mono text-[9px] text-cyan-light mt-0.5">JBL • BOAT • MARSHALL</span>
             </div>
 
-            <!-- LAYER 5 (ORBIT RIGHT): 65W GaN Fast Charger Pod -->
+            <!-- Layer 4 (Front Bottom-Right): Wireless Bass Speaker -->
             <div
-              id="hwOrbitCharger"
-              class="opacity-0 pointer-events-none absolute -right-10 sm:-right-16 top-10 w-28 sm:w-32 p-3 rounded-2xl glass-panel border border-emerald-cod/50 shadow-glass flex flex-col items-center text-center"
+              id="heroLayerSpeaker"
+              class="hero-float-layer absolute -right-1 sm:-right-6 bottom-5 z-20 w-40 sm:w-44 p-3 rounded-2xl glass-panel border border-emerald-cod/50 shadow-glass"
+              style="transform: translateZ(45px) rotate(-4deg);"
             >
-              <div class="w-11 h-11 rounded-xl bg-emerald-cod/20 border border-emerald-cod/40 text-emerald-cod flex items-center justify-center mb-1.5">
-                <i data-lucide="zap" class="w-6 h-6"></i>
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-cod/20 text-emerald-cod flex items-center justify-center shrink-0">
+                  <i data-lucide="speaker" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-xs text-white leading-tight">360° Bass Audio</p>
+                  <p class="font-mono text-[9px] text-emerald-cod mt-0.5">JBL • BOAT • MARSHALL</p>
+                </div>
               </div>
-              <span class="font-display font-bold text-xs text-white">65W GaN Power</span>
-              <span class="font-mono text-[9px] text-emerald-cod mt-0.5">PD FAST CHARGING</span>
             </div>
           </div>
         </div>
-
-        <!-- RIGHT HUD CALLOUTS (Stages 1 & 3) -->
-        <div class="lg:col-span-4 order-3 relative min-h-[145px] sm:min-h-[175px] flex items-center">
-          <!-- Callout 1: 9H Sapphire Tempered Glass & Lens Rings (25 - 50%) -->
-          <div
-            id="hudStage1"
-            class="hud-card hidden opacity-0 w-full glass-panel p-5 rounded-3xl border border-cyan-neon/45 shadow-cyanGlow transition-all duration-300"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] text-cyan-light uppercase tracking-wider">Layers 01 &amp; 02 • Front Shield</span>
-              <span class="font-mono text-xs text-amber-300">9H HARDNESS</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-white">9H Tempered Glass &amp; Lens Rings</h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-              Edge-to-edge OG glass, anti-spy 28° privacy shields, matte esport gaming films, and CNC alloy camera lens protectors.
-            </p>
-            <button
-              type="button"
-              onclick="jumpToCategory('Tempered Glass')"
-              class="mt-3.5 inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-light hover:text-white cursor-pointer"
-            >
-              <span>EXPLORE TEMPERED GLASS</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-
-          <!-- Callout 3: Wireless Speakers & GaN Power (75 - 100%) -->
-          <div
-            id="hudStage3"
-            class="hud-card hidden opacity-0 w-full glass-panel p-5 rounded-3xl border border-cobalt-glow/45 shadow-neon transition-all duration-300"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] text-cobalt-glow uppercase tracking-wider">Layer 05 • Ecosystem Orbit</span>
-              <span class="font-mono text-xs text-cyan-light">AUDIO &amp; GAN</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-white">Speakers &amp; Fast Chargers</h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-              JBL Flip 6, Marshall Emberton II, boAt Stone RGB party speakers, and 20W–65W USB-C PD fast chargers ready for Siliguri COD.
-            </p>
-            <button
-              type="button"
-              onclick="jumpToCategory('Speakers & Audio')"
-              class="mt-3.5 inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-light hover:text-white cursor-pointer"
-            >
-              <span>EXPLORE SPEAKERS &amp; POWER</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Stage Step Indicators -->
-      <div class="max-w-3xl mx-auto w-full grid grid-cols-4 gap-2 relative z-20 pb-2">
-        <div id="stepPill0" class="h-1.5 rounded-full bg-cyan-neon transition-all"></div>
-        <div id="stepPill1" class="h-1.5 rounded-full bg-white/15 transition-all"></div>
-        <div id="stepPill2" class="h-1.5 rounded-full bg-white/15 transition-all"></div>
-        <div id="stepPill3" class="h-1.5 rounded-full bg-white/15 transition-all"></div>
       </div>
     </div>
   </section>
 
-  <!-- 4. VELOCITY-TILTED DUAL-TRACK KINETIC MARQUEE BANNER -->
-  <section class="relative z-10 py-10 overflow-hidden bg-obsidian border-y border-white/10 marquee-wrapper">
-    <div class="-rotate-1 scale-105 space-y-3">
-      <!-- Track 1: Siliguri Localities -->
-      <div class="marquee-track-left font-display text-xl sm:text-2xl font-bold uppercase tracking-wider text-white/90">
-        <div class="flex items-center gap-8 pr-8">
+  <!-- 4. DUAL-TRACK KINETIC MARQUEE TICKER -->
+  <section class="py-6 overflow-hidden bg-space/90 border-y border-white/10 marquee-wrap">
+    <div class="space-y-2.5">
+      <div class="marquee-left font-display text-base sm:text-xl font-bold uppercase tracking-wider text-white/90">
+        <div class="flex items-center gap-7 pr-7">
           <span class="text-cyan-light">★ AANCHAL, CHAMPASARI</span>
           <span>•</span>
           <span>SEVOKE ROAD EXPRESS COD</span>
@@ -897,7 +575,7 @@
           <span>ASHIRBAAD ENTERPRISES SILIGURI</span>
           <span>•</span>
         </div>
-        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+        <div class="flex items-center gap-7 pr-7" aria-hidden="true">
           <span class="text-cyan-light">★ AANCHAL, CHAMPASARI</span>
           <span>•</span>
           <span>SEVOKE ROAD EXPRESS COD</span>
@@ -913,50 +591,69 @@
         </div>
       </div>
 
-      <!-- Track 2: Hardware & COD Guarantees -->
-      <div class="marquee-track-right font-mono text-xs sm:text-sm uppercase tracking-widest text-slate-400">
-        <div class="flex items-center gap-8 pr-8">
+      <div class="marquee-right font-mono text-[11px] sm:text-xs uppercase tracking-widest text-slate-400">
+        <div class="flex items-center gap-7 pr-7">
           <span class="text-emerald-cod">[ 100% CASH ON DELIVERY ]</span>
           <span>FREE DELIVERY ABOVE ₹499</span>
-          <span class="text-cyan-light">[ 9H SAPPHIRE TEMPERED GLASS ]</span>
-          <span>MAGSAFE CARBON ARMOR CASES</span>
+          <span class="text-cyan-light">[ 9H TEMPERED GLASS ]</span>
+          <span>MAGSAFE CARBON ARMOR COVERS</span>
           <span class="text-cobalt-glow">[ SEALED-BOX 5G SMARTPHONES ]</span>
-          <span>JBL • MARSHALL • BOAT SPEAKERS</span>
-          <span>DIRECT WHATSAPP CHECKOUT: +91 87248 06178</span>
+          <span>DIRECT WHATSAPP ORDER: +91 87248 06178</span>
           <span>•</span>
         </div>
-        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+        <div class="flex items-center gap-7 pr-7" aria-hidden="true">
           <span class="text-emerald-cod">[ 100% CASH ON DELIVERY ]</span>
           <span>FREE DELIVERY ABOVE ₹499</span>
-          <span class="text-cyan-light">[ 9H SAPPHIRE TEMPERED GLASS ]</span>
-          <span>MAGSAFE CARBON ARMOR CASES</span>
+          <span class="text-cyan-light">[ 9H TEMPERED GLASS ]</span>
+          <span>MAGSAFE CARBON ARMOR COVERS</span>
           <span class="text-cobalt-glow">[ SEALED-BOX 5G SMARTPHONES ]</span>
-          <span>JBL • MARSHALL • BOAT SPEAKERS</span>
-          <span>DIRECT WHATSAPP CHECKOUT: +91 87248 06178</span>
+          <span>DIRECT WHATSAPP ORDER: +91 87248 06178</span>
           <span>•</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE PRODUCT CATALOG (3D TILT SPOTLIGHT CARDS + FLYING ORB) -->
-  <section id="catalog" class="relative z-10 py-20 lg:py-28">
+  <!-- 5. PRODUCT CATALOG WITH HARDCODED GOOGLE SHEET LIVE SYNC & QUICK COD -->
+  <section id="catalog" class="py-14 sm:py-20 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Catalog Header & Live Search -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <!-- Header + Subtle Live Sheet Status Pill -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-light">
-            Direct WhatsApp COD Catalog
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 tracking-tight">
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-cyan-light">
+              Direct WhatsApp COD Store
+            </span>
+
+            <!-- Subtle Live Sync Status Pill + Refresh Button -->
+            <div
+              id="sheetStatusPill"
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-slate-300"
+            >
+              <span id="sheetStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="sheetStatusText">Syncing Catalog...</span>
+              <button
+                type="button"
+                id="refreshCatalogBtn"
+                onclick="syncGoogleSheetCatalog(true)"
+                title="Refresh inventory from Google Sheet"
+                aria-label="Refresh inventory"
+                class="ml-0.5 p-1 rounded-full hover:bg-white/10 text-cyan-light transition-colors cursor-pointer"
+              >
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
             Mobiles, Covers, Glass &amp; Audio
           </h2>
-          <p class="text-sm sm:text-base text-slate-400 mt-2.5 max-w-2xl">
-            Pick your device variant, add items to your cart, and send your formatted Cash on Delivery order directly to <strong class="text-white">+91 87248 06178</strong>.
+          <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
+            Pick your device variant, tap <strong class="text-emerald-cod">⚡ Quick COD</strong> for instant 2-tap checkout or add multiple items to your cart.
           </p>
         </div>
 
-        <!-- Catalog Filter Search Input -->
+        <!-- Search Input -->
         <div class="flex items-center gap-3 w-full lg:w-auto">
           <div class="relative flex-1 lg:w-80">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
@@ -964,7 +661,7 @@
               type="text"
               id="catalogSearchInput"
               placeholder="Search iPhone, Samsung, JBL, cover..."
-              class="w-full pl-11 pr-10 py-3 text-sm glass-panel rounded-2xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon"
+              class="w-full pl-11 pr-10 py-3 text-base sm:text-sm glass-panel rounded-2xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon"
             />
             <button
               type="button"
@@ -979,14 +676,14 @@
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div id="categoryTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
-        <!-- Injected by JS -->
+      <!-- Dynamic Category Filter Pills -->
+      <div id="categoryTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-5">
+        <!-- Populated dynamically -->
       </div>
 
-      <!-- Count & Reset Bar -->
-      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-400 mb-7 font-mono">
-        <p id="productCountLabel">SHOWING ALL 15 PRODUCTS</p>
+      <!-- Item Count & Reset Bar -->
+      <div class="flex items-center justify-between text-xs text-slate-400 mb-6 font-mono">
+        <p id="productCountLabel">LOADING PRODUCTS...</p>
         <button
           type="button"
           id="resetFiltersBtn"
@@ -997,35 +694,35 @@
         </button>
       </div>
 
-      <!-- 3D Spotlight Product Grid -->
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        <!-- Cards rendered dynamically -->
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Rendered dynamically -->
       </div>
 
-      <!-- Empty Search Fallback -->
+      <!-- Empty Search State -->
       <div
         id="emptyCatalogState"
-        class="hidden text-center py-16 px-6 glass-card rounded-3xl border border-white/10"
+        class="hidden text-center py-14 px-6 glass-card rounded-3xl border border-white/10"
       >
-        <div class="w-16 h-16 rounded-2xl bg-cyan-neon/15 border border-cyan-neon/30 text-cyan-light flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="search-x" class="w-8 h-8"></i>
+        <div class="w-14 h-14 rounded-2xl bg-cyan-neon/15 border border-cyan-neon/30 text-cyan-light flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
         </div>
-        <h3 class="font-display text-2xl font-bold text-white">Model Not Listed Online?</h3>
+        <h3 class="font-display text-2xl font-bold text-white">Model Not Found?</h3>
         <p class="text-sm text-slate-400 mt-2 max-w-md mx-auto">
-          We stock designer covers and 9H tempered glass for 200+ smartphone models at our <strong class="text-white">Aanchal, Champasari</strong> store. Message us on WhatsApp for instant availability!
+          We keep covers &amp; 9H glass for 200+ phone models at <strong class="text-white">Aanchal, Champasari</strong>. Ask us directly on WhatsApp!
         </p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onclick="resetAllFilters()"
-            class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold transition-colors cursor-pointer"
+            class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold cursor-pointer"
           >
             Show All Gear
           </button>
           <button
             type="button"
             onclick="handleWhatsAppCTA()"
-            class="px-5 py-3 rounded-xl bg-emerald-cod text-obsidian text-sm font-bold hover:brightness-110 transition-all cursor-pointer"
+            class="px-5 py-3 rounded-xl bg-emerald-cod text-obsidian text-sm font-bold cursor-pointer"
           >
             Ask on WhatsApp
           </button>
@@ -1034,164 +731,102 @@
     </div>
   </section>
 
-  <!-- 6. ANIMATED STORE METRICS STRIP & 4-STEP SVG SELF-DRAWING COD TIMELINE -->
-  <section id="cod-journey" class="relative z-10 py-20 lg:py-28 bg-space/70 border-y border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-      <!-- Count-Up Store Metrics Strip -->
-      <div id="metricsStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="glass-card p-6 rounded-3xl border border-white/10 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-bold text-white">
-            <span class="metric-counter" data-target="2500" data-suffix="+">0</span>
-          </div>
-          <p class="font-mono text-xs text-cyan-light uppercase tracking-wider mt-2">
-            Happy Siliguri Customers
-          </p>
-        </div>
-
-        <div class="glass-card p-6 rounded-3xl border border-white/10 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-bold text-emerald-cod">
-            <span class="metric-counter" data-target="100" data-suffix="%">0</span>
-          </div>
-          <p class="font-mono text-xs text-slate-300 uppercase tracking-wider mt-2">
-            Genuine Sealed Gear
-          </p>
-        </div>
-
-        <div class="glass-card p-6 rounded-3xl border border-white/10 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-bold text-white">
-            <span class="metric-counter" data-target="2" data-suffix="-Hr">0</span>
-          </div>
-          <p class="font-mono text-xs text-cyan-light uppercase tracking-wider mt-2">
-            Champasari &amp; Siliguri COD
-          </p>
-        </div>
-
-        <div class="glass-card p-6 rounded-3xl border border-white/10 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-bold text-amber-400">
-            <span class="metric-counter" data-target="4.9" data-decimals="1" data-suffix="★">0</span>
-          </div>
-          <p class="font-mono text-xs text-slate-300 uppercase tracking-wider mt-2">
-            Local Store Rating
-          </p>
-        </div>
+  <!-- 6. INTERACTIVE 4-STEP SILIGURI COD TIMELINE -->
+  <section id="cod-journey" class="py-16 sm:py-24 bg-space/70 border-y border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-cod">
+          Zero Advance • Doorstep Inspection
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          How Direct WhatsApp COD Works
+        </h2>
       </div>
 
-      <!-- Interactive 4-Step COD Timeline with Progressive SVG Neon Energy Line -->
-      <div id="codTimelineContainer" class="max-w-4xl mx-auto">
-        <div class="text-center mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-cod">
-            Frictionless Doorstep Experience
+      <div id="codTimelineContainer" class="relative pl-12 sm:pl-16 space-y-8 max-w-3xl mx-auto">
+        <!-- SVG Self-Drawing Neon Line -->
+        <svg
+          class="absolute left-5 sm:left-6 top-2 bottom-2 w-2 h-[calc(100%-16px)] overflow-visible"
+          preserveAspectRatio="none"
+          viewBox="0 0 8 400"
+        >
+          <line x1="4" y1="0" x2="4" y2="400" stroke="rgba(148, 163, 184, 0.18)" stroke-width="3" stroke-linecap="round" />
+          <line
+            id="timelineEnergyLine"
+            x1="4"
+            y1="0"
+            x2="4"
+            y2="400"
+            stroke="url(#neonLineGrad)"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-dasharray="400"
+            stroke-dashoffset="400"
+          />
+          <defs>
+            <linearGradient id="neonLineGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="50%" stop-color="#06B6D4" />
+              <stop offset="100%" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="timeline-step relative glass-card p-5 sm:p-6 rounded-3xl border border-white/10">
+          <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-cyan-neon text-cyan-light font-mono text-xs font-bold flex items-center justify-center shadow-cyanGlow">
+            01
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
-            How Direct WhatsApp COD Works
-          </h2>
+          <h3 class="font-display text-lg font-bold text-white">Choose Your Mobile, Glass, Cover or Speaker</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+            Pick your model/storage variant and tap <strong>⚡ Quick COD</strong> or add multiple items to your cart.
+          </p>
         </div>
 
-        <div class="relative pl-12 sm:pl-16 space-y-10">
-          <!-- Background Track & Self-Drawing SVG Neon Line -->
-          <svg
-            class="absolute left-5 sm:left-6 top-2 bottom-2 w-2 h-[calc(100%-16px)] overflow-visible"
-            preserveAspectRatio="none"
-            viewBox="0 0 8 400"
-          >
-            <line
-              x1="4"
-              y1="0"
-              x2="4"
-              y2="400"
-              stroke="rgba(148, 163, 184, 0.18)"
-              stroke-width="3"
-              stroke-linecap="round"
-            />
-            <line
-              id="timelineEnergyLine"
-              x1="4"
-              y1="0"
-              x2="4"
-              y2="400"
-              stroke="url(#neonLineGrad)"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-dasharray="400"
-              stroke-dashoffset="400"
-            />
-            <defs>
-              <linearGradient id="neonLineGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#3B82F6" />
-                <stop offset="50%" stop-color="#06B6D4" />
-                <stop offset="100%" stop-color="#10B981" />
-              </linearGradient>
-            </defs>
-          </svg>
+        <div class="timeline-step relative glass-card p-5 sm:p-6 rounded-3xl border border-white/10">
+          <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-slate-600 text-slate-400 font-mono text-xs font-bold flex items-center justify-center transition-all">
+            02
+          </span>
+          <h3 class="font-display text-lg font-bold text-white">Tap Your Siliguri Locality &amp; Enter Name</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+            No extra phone field or password needed—your details auto-save locally for instant repeat orders.
+          </p>
+        </div>
 
-          <!-- Step 1 -->
-          <div class="timeline-step relative glass-card p-6 rounded-3xl border border-white/10">
-            <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-cyan-neon text-cyan-light font-mono text-xs font-bold flex items-center justify-center shadow-cyanGlow">
-              01
-            </span>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-              Select Your Smartphone, Cover, Glass or Speaker
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
-              Choose your exact storage capacity, color, or phone model variant and add items to your COD cart.
-            </p>
-          </div>
+        <div class="timeline-step relative glass-card p-5 sm:p-6 rounded-3xl border border-white/10">
+          <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-slate-600 text-slate-400 font-mono text-xs font-bold flex items-center justify-center transition-all">
+            03
+          </span>
+          <h3 class="font-display text-lg font-bold text-white">Send Directly on WhatsApp (+91 87248 06178)</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+            Your itemized order summary opens straight in WhatsApp ready to hit send in one tap.
+          </p>
+        </div>
 
-          <!-- Step 2 -->
-          <div class="timeline-step relative glass-card p-6 rounded-3xl border border-white/10">
-            <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-slate-600 text-slate-400 font-mono text-xs font-bold flex items-center justify-center transition-all">
-              02
-            </span>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-              Enter Only Your Name &amp; Siliguri Address
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
-              No lengthy sign-ups or extra phone fields—just pick your Siliguri locality (or free Store Pickup at Aanchal, Champasari).
-            </p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="timeline-step relative glass-card p-6 rounded-3xl border border-white/10">
-            <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-slate-600 text-slate-400 font-mono text-xs font-bold flex items-center justify-center transition-all">
-              03
-            </span>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-              One-Tap Direct WhatsApp Order Dispatch
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
-              Your itemized order list is formatted cleanly and sent straight to Ashirbaad Enterprises on WhatsApp (<span class="font-mono text-cyan-light">+91 87248 06178</span>).
-            </p>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="timeline-step relative glass-card p-6 rounded-3xl border border-white/10">
-            <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-slate-600 text-slate-400 font-mono text-xs font-bold flex items-center justify-center transition-all">
-              04
-            </span>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-              Inspect at Your Doorstep &amp; Pay Cash on Delivery
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
-              Verify your sealed-box smartphone or accessory in person and pay cash or UPI upon delivery—free shipping above ₹499!
-            </p>
-          </div>
+        <div class="timeline-step relative glass-card p-5 sm:p-6 rounded-3xl border border-white/10">
+          <span class="step-node absolute -left-[38px] sm:-left-[50px] top-6 w-7 h-7 rounded-full bg-obsidian border-2 border-slate-600 text-slate-400 font-mono text-xs font-bold flex items-center justify-center transition-all">
+            04
+          </span>
+          <h3 class="font-display text-lg font-bold text-white">Inspect at Doorstep &amp; Pay Cash or UPI</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+            Check your sealed-box item at your home in Siliguri and pay on delivery—free delivery above ₹499!
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. STOREFRONT LOCATION & DIRECT CONTACT SECTION -->
-  <section id="location" class="relative z-10 py-20 lg:py-24">
+  <!-- 7. STORE LOCATION & DIRECT CONTACT -->
+  <section id="location" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-3 gap-6">
-        <!-- Store Address Card -->
+        <!-- Address -->
         <div class="glass-card p-7 rounded-3xl border border-white/10 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-cyan-neon/15 border border-cyan-neon/30 text-cyan-light flex items-center justify-center mb-5">
               <i data-lucide="map-pin" class="w-6 h-6"></i>
             </div>
-            <span class="font-mono text-[11px] text-cyan-light uppercase tracking-wider">Flagship Retail Hub</span>
-            <h3 class="font-display text-2xl font-bold text-white mt-1">Store Location</h3>
+            <span class="font-mono text-[11px] text-cyan-light uppercase tracking-wider">Retail Storefront</span>
+            <h3 class="font-display text-2xl font-bold text-white mt-1">Visit Us in Siliguri</h3>
             <p class="text-sm text-slate-300 mt-3 leading-relaxed">
               <strong class="text-white">Ashirbaad Enterprises</strong><br />
               Aanchal, Champasari,<br />
@@ -1204,12 +839,12 @@
             rel="noopener noreferrer"
             class="mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold text-cyan-light hover:text-white transition-colors"
           >
-            <span>OPEN IN GOOGLE MAPS</span>
+            <span>OPEN GOOGLE MAPS</span>
             <i data-lucide="external-link" class="w-4 h-4"></i>
           </a>
         </div>
 
-        <!-- Hours & Delivery Card -->
+        <!-- Hours -->
         <div class="glass-card p-7 rounded-3xl border border-white/10 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt-glow flex items-center justify-center mb-5">
@@ -1227,28 +862,27 @@
                 <span class="font-mono font-semibold text-white">10:30 AM – 8:30 PM</span>
               </div>
               <div class="flex justify-between py-1.5 text-slate-300">
-                <span>Free COD Threshold</span>
-                <span class="font-mono font-bold text-emerald-cod">Above ₹499</span>
+                <span>Free Siliguri COD</span>
+                <span class="font-mono font-bold text-emerald-cod">Orders &gt; ₹499</span>
               </div>
             </div>
           </div>
           <span class="mt-6 inline-flex items-center gap-2 font-mono text-[11px] text-emerald-cod bg-emerald-cod/10 border border-emerald-cod/30 px-3 py-2 rounded-xl w-fit">
             <span class="w-2 h-2 rounded-full bg-emerald-cod"></span>
-            STORE PICKUP &amp; HOME COD ACTIVE
+            FREE STORE PICKUP AVAILABLE
           </span>
         </div>
 
-        <!-- Direct Call & WhatsApp Card -->
-        <div class="relative rounded-3xl p-7 bg-gradient-to-br from-space via-obsidian to-space border border-emerald-cod/35 shadow-glass flex flex-col justify-between overflow-hidden">
-          <div class="absolute -right-12 -top-12 w-40 h-40 bg-emerald-cod/15 rounded-full blur-2xl pointer-events-none"></div>
+        <!-- Direct Contact -->
+        <div class="glass-card p-7 rounded-3xl border border-emerald-cod/35 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-emerald-cod/20 border border-emerald-cod/40 text-emerald-cod flex items-center justify-center mb-5">
               <i data-lucide="phone-call" class="w-6 h-6"></i>
             </div>
-            <span class="font-mono text-[11px] text-emerald-cod uppercase tracking-wider">Instant Order Desk</span>
+            <span class="font-mono text-[11px] text-emerald-cod uppercase tracking-wider">Direct Order Desk</span>
             <h3 class="font-display text-2xl font-bold text-white mt-1">Call or WhatsApp</h3>
             <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-              Need a specific cover model or want to confirm live stock at Aanchal, Champasari? Reach us directly.
+              Confirm live phone colors or cover availability at Aanchal, Champasari anytime.
             </p>
             <a
               href="tel:+918724806178"
@@ -1263,7 +897,7 @@
               class="inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm transition-colors"
             >
               <i data-lucide="phone" class="w-4 h-4 text-cyan-light"></i>
-              <span>Call Now</span>
+              <span>Call Store</span>
             </a>
             <button
               type="button"
@@ -1280,24 +914,24 @@
   </section>
 
   <!-- Footer -->
-  <footer class="relative z-10 bg-obsidian border-t border-white/10 py-8 text-xs text-slate-400">
+  <footer class="bg-obsidian border-t border-white/10 py-8 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p class="font-semibold text-slate-200">
-        Ashirbaad Enterprises • Aanchal, Champasari, Siliguri, West Bengal • +91 87248 06178
+        Ashirbaad Enterprises • Aanchal, Champasari, Siliguri • +91 87248 06178
       </p>
       <p class="font-mono text-[11px]">© 2026 Ashirbaad Enterprises • 100% Cash on Delivery</p>
     </div>
   </footer>
 
-  <!-- Circular SVG Scroll-to-Top Ring (Bottom Right) -->
+  <!-- Circular SVG Scroll-to-Top Ring -->
   <button
     id="scrollTopBtn"
     type="button"
     onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
     aria-label="Scroll to top"
-    class="fixed bottom-20 md:bottom-7 right-5 z-30 w-12 h-12 rounded-full glass-panel shadow-cyanGlow flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:scale-110 cursor-pointer"
+    class="fixed bottom-24 md:bottom-7 right-4 sm:right-6 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-panel shadow-cyanGlow flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:scale-110 cursor-pointer"
   >
-    <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+    <svg class="w-11 h-11 sm:w-12 sm:h-12 -rotate-90" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5" />
       <circle
         id="scrollTopRing"
@@ -1315,70 +949,85 @@
     <i data-lucide="arrow-up" class="w-4 h-4 text-cyan-light absolute"></i>
   </button>
 
-  <!-- Floating Mobile Cart Pill -->
+  <!-- 8. PERSISTENT MOBILE BOTTOM CART BAR (Safe-Area Padded) -->
   <div
     id="mobileFloatingCart"
-    class="hidden fixed bottom-4 left-4 right-4 z-30 md:hidden glass-panel p-3.5 rounded-2xl shadow-2xl border border-cyan-neon/40 flex items-center justify-between"
+    class="hidden fixed bottom-0 left-0 right-0 z-30 md:hidden glass-panel border-t border-cyan-neon/40 px-4 pt-3 safe-pb shadow-[0_-12px_35px_rgba(0,0,0,0.85)]"
   >
-    <div class="flex items-center gap-3">
-      <div
-        id="floatingCartCount"
-        class="w-10 h-10 rounded-xl bg-gradient-to-br from-cobalt to-cyan-neon text-obsidian font-mono font-bold text-sm flex items-center justify-center"
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          id="floatingCartCount"
+          class="w-11 h-11 rounded-xl bg-gradient-to-br from-cobalt to-cyan-neon text-obsidian font-mono font-extrabold text-sm flex items-center justify-center shrink-0"
+        >
+          0
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="floatingCartTotal" class="font-mono font-bold text-lg text-white leading-none">₹0</span>
+            <span id="floatingDeliveryBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-cod/20 text-emerald-cod font-bold">
+              COD
+            </span>
+          </div>
+          <p id="floatingDeliveryHint" class="text-[11px] text-slate-300 truncate mt-1">
+            Free Siliguri delivery above ₹499
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="toggleCartDrawer(true)"
+        class="h-12 px-5 rounded-xl bg-emerald-cod hover:brightness-110 text-obsidian font-extrabold text-sm flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer shrink-0 shadow-lg"
       >
-        0
-      </div>
-      <div>
-        <p class="font-mono text-[10px] text-slate-400 uppercase">COD Cart Total</p>
-        <p id="floatingCartTotal" class="font-mono font-bold text-base text-white">₹0</p>
-      </div>
+        <span>Checkout COD</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
     </div>
-    <button
-      type="button"
-      onclick="toggleCartDrawer(true)"
-      class="bg-emerald-cod text-obsidian font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 active:scale-95 cursor-pointer"
-    >
-      <span>Checkout COD</span>
-      <i data-lucide="chevron-right" class="w-4 h-4"></i>
-    </button>
   </div>
 
   <!-- =========================================================================
-       SLIDE-OVER COD CART & DIRECT WHATSAPP CHECKOUT DRAWER (`ae_cart_v3`)
+       9. SLIDE-OVER CART & COD CHECKOUT DRAWER (Bottom Sheet on Mobile, Right Drawer on Desktop)
   ========================================================================== -->
   <div
     id="cartDrawerOverlay"
-    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs transition-opacity"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs transition-opacity"
     onclick="toggleCartDrawer(false)"
   ></div>
 
   <aside
     id="cartDrawer"
-    aria-label="COD Shopping Cart"
-    class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-md bg-space text-white shadow-2xl flex flex-col border-l border-white/15 animate-drawer"
+    aria-label="COD Shopping Cart and Checkout"
+    class="hidden fixed bottom-0 sm:top-0 right-0 z-50 w-full sm:max-w-md max-h-[92dvh] sm:h-full sm:max-h-full rounded-t-3xl sm:rounded-none bg-space text-white shadow-2xl flex flex-col border-t sm:border-t-0 sm:border-l border-white/15 animate-drawer"
   >
+    <!-- Mobile Drag Handle Pill -->
+    <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-obsidian rounded-t-3xl shrink-0">
+      <div class="w-12 h-1.5 rounded-full bg-white/20"></div>
+    </div>
+
     <!-- Drawer Header -->
-    <div class="p-5 bg-obsidian border-b border-white/10 flex items-center justify-between shrink-0">
+    <div class="px-5 py-4 bg-obsidian border-b border-white/10 flex items-center justify-between shrink-0">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-cyan-neon/15 border border-cyan-neon/30 text-cyan-light flex items-center justify-center">
           <i data-lucide="shopping-bag" class="w-5 h-5"></i>
         </div>
         <div>
           <h3 class="font-display text-lg font-bold leading-none text-white">COD Cart &amp; Checkout</h3>
-          <p id="drawerItemCountText" class="font-mono text-xs text-slate-400 mt-1">0 items in cart</p>
+          <p id="drawerItemCountText" class="font-mono text-xs text-slate-400 mt-1">0 items selected</p>
         </div>
       </div>
       <button
         type="button"
         onclick="toggleCartDrawer(false)"
         aria-label="Close Cart"
-        class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors cursor-pointer"
+        class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors cursor-pointer"
       >
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
     <!-- Free Siliguri Delivery Progress Bar -->
-    <div class="px-5 py-3 bg-obsidian/60 border-b border-white/10 shrink-0">
+    <div class="px-5 py-2.5 bg-obsidian/70 border-b border-white/10 shrink-0">
       <div class="flex items-center justify-between text-xs font-medium text-slate-300 mb-1.5">
         <span id="freeDeliveryText">Add ₹499 more for FREE Siliguri delivery!</span>
         <span id="freeDeliveryPercent" class="font-mono text-cyan-light font-bold">0%</span>
@@ -1393,36 +1042,36 @@
     </div>
 
     <!-- Scrollable Drawer Body -->
-    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
       <!-- Empty Cart State -->
-      <div id="emptyCartMessage" class="text-center py-12 space-y-3">
+      <div id="emptyCartMessage" class="text-center py-10 space-y-3">
         <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 text-cyan-light flex items-center justify-center mx-auto">
           <i data-lucide="shopping-cart" class="w-8 h-8"></i>
         </div>
         <h4 class="font-display text-xl font-bold text-white">Your COD cart is empty</h4>
         <p class="text-sm text-slate-400 max-w-xs mx-auto">
-          Add smartphones, 9H tempered glass, Armor covers, or speakers to place a direct Cash on Delivery order on WhatsApp.
+          Tap <strong>⚡ Quick COD</strong> or <strong>+ Add</strong> on any phone, tempered glass, cover, or speaker to order on WhatsApp.
         </p>
         <button
           type="button"
           onclick="toggleCartDrawer(false)"
-          class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cyan-neon hover:text-obsidian text-white text-sm font-bold transition-colors cursor-pointer"
+          class="mt-2 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cobalt hover:bg-cyan-neon hover:text-obsidian text-white text-sm font-bold transition-colors cursor-pointer"
         >
-          Explore Catalog
+          Browse Products
         </button>
       </div>
 
-      <!-- Cart Items Container -->
-      <div id="cartItemsContainer" class="space-y-3 hidden">
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="space-y-2.5 hidden">
         <!-- Populated dynamically -->
       </div>
 
-      <!-- Streamlined COD Checkout Form (NO Customer Mobile Field) -->
+      <!-- Streamlined Mobile-First COD Checkout Form (NO Customer Phone Field) -->
       <div id="checkoutFormSection" class="hidden pt-4 border-t border-white/10 space-y-4">
         <div class="flex items-center justify-between">
-          <h4 class="font-display text-lg font-bold text-white flex items-center gap-2">
+          <h4 class="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2">
             <i data-lucide="truck" class="w-4 h-4 text-cyan-light"></i>
-            <span>Siliguri COD Details</span>
+            <span>Siliguri COD Delivery</span>
           </h4>
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-cod/15 text-emerald-cod border border-emerald-cod/30 font-mono text-[10px] font-bold">
             PAY ON DELIVERY
@@ -1430,7 +1079,7 @@
         </div>
 
         <div class="space-y-3.5">
-          <!-- Customer Name (Required) -->
+          <!-- Customer Name -->
           <div>
             <label for="customerName" class="block font-mono text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">
               Customer Name *
@@ -1438,28 +1087,33 @@
             <input
               type="text"
               id="customerName"
-              placeholder="Enter your full name"
-              class="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon"
+              autocomplete="name"
+              placeholder="Your full name"
+              class="w-full px-3.5 py-3 text-base sm:text-sm bg-obsidian border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon"
             />
           </div>
 
-          <!-- Siliguri Locality Dropdown -->
+          <!-- One-Tap Siliguri Locality Chips + Hidden/Synced Select -->
           <div>
-            <label for="localitySelect" class="block font-mono text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">
-              Siliguri Locality / Pickup *
+            <label class="block font-mono text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+              Tap Your Siliguri Locality *
             </label>
+            <div id="localityChipsGrid" class="flex flex-wrap gap-1.5 mb-2">
+              <!-- Populated by JS -->
+            </div>
             <select
               id="localitySelect"
-              onchange="handleLocalityChange()"
-              class="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-white/15 rounded-xl text-white focus:outline-none focus:border-cyan-neon font-medium"
+              onchange="handleLocalityChange(this.value)"
+              aria-label="Siliguri Locality"
+              class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-obsidian border border-white/15 rounded-xl text-white focus:outline-none focus:border-cyan-neon font-medium"
             >
-              <option value="Aanchal / Champasari">Aanchal / Champasari (Free above ₹499)</option>
-              <option value="Pradhan Nagar">Pradhan Nagar (Free above ₹499)</option>
-              <option value="Sevoke Road">Sevoke Road (Free above ₹499)</option>
-              <option value="Matigara">Matigara (Free above ₹499)</option>
-              <option value="Hakim Para">Hakim Para (Free above ₹499)</option>
-              <option value="Bagdogra">Bagdogra (Free above ₹499)</option>
-              <option value="Store Pickup at Aanchal, Champasari">Store Pickup at Aanchal, Champasari (FREE)</option>
+              <option value="Aanchal / Champasari">Aanchal / Champasari</option>
+              <option value="Pradhan Nagar">Pradhan Nagar</option>
+              <option value="Sevoke Road">Sevoke Road</option>
+              <option value="Matigara">Matigara</option>
+              <option value="Hakim Para">Hakim Para</option>
+              <option value="Bagdogra">Bagdogra</option>
+              <option value="Store Pickup (FREE)">Store Pickup (FREE)</option>
             </select>
           </div>
 
@@ -1471,13 +1125,14 @@
             <textarea
               id="customerAddress"
               rows="2"
-              placeholder="House/Flat no., road, nearest landmark in Siliguri..."
-              class="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon"
+              autocomplete="street-address"
+              placeholder="House/Flat no., road, nearest landmark..."
+              class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-obsidian border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-neon"
             ></textarea>
           </div>
         </div>
 
-        <!-- Inline Form Validation Error -->
+        <!-- Inline Validation Message -->
         <p
           id="formErrorMsg"
           class="hidden text-xs font-semibold text-red-300 bg-red-500/15 border border-red-500/35 px-3.5 py-2.5 rounded-xl"
@@ -1488,8 +1143,8 @@
     </div>
 
     <!-- Drawer Footer -->
-    <div id="cartDrawerFooter" class="hidden p-5 bg-obsidian border-t border-white/10 space-y-3 shrink-0">
-      <div class="space-y-1.5 text-sm">
+    <div id="cartDrawerFooter" class="hidden px-5 pt-4 safe-pb bg-obsidian border-t border-white/10 space-y-3 shrink-0">
+      <div class="space-y-1 text-xs sm:text-sm">
         <div class="flex justify-between text-slate-400">
           <span>Items Subtotal</span>
           <span id="cartSubtotal" class="font-mono font-semibold text-white">₹0</span>
@@ -1498,8 +1153,8 @@
           <span>Siliguri COD Delivery</span>
           <span id="cartDeliveryFee" class="font-mono font-semibold text-emerald-cod">FREE</span>
         </div>
-        <div class="flex justify-between text-base font-bold text-white pt-2.5 border-t border-white/10">
-          <span>Total COD Payable</span>
+        <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-white/10">
+          <span>Total COD Amount</span>
           <span id="cartGrandTotal" class="font-mono text-cyan-light">₹0</span>
         </div>
       </div>
@@ -1507,7 +1162,7 @@
       <button
         type="button"
         onclick="submitCODOrderToWhatsApp()"
-        class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-obsidian font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
+        class="w-full h-13 py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-obsidian font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
       >
         <i data-lucide="message-circle" class="w-5 h-5"></i>
         <span>Order COD on WhatsApp</span>
@@ -1518,181 +1173,239 @@
   <!-- Toast Container -->
   <div
     id="toastContainer"
-    class="fixed bottom-20 md:bottom-6 left-4 sm:left-6 z-50 flex flex-col gap-2 pointer-events-none"
+    class="fixed bottom-24 md:bottom-6 left-4 sm:left-6 z-50 flex flex-col gap-2 pointer-events-none"
   ></div>
 
   <!-- =========================================================================
-       APPLICATION & SCROLL CHOREOGRAPHY SCRIPT
+       COMPLETE STOREFRONT & HARDCODED GOOGLE SHEET JSONP ENGINE
   ========================================================================== -->
   <script>
     // ==========================================
-    // 1. STORE CONFIGURATION & PRODUCT DATA
+    // 1. STORE & HARDCODED GOOGLE SHEET CONFIG
     // ==========================================
     const STORE_WHATSAPP = '918724806178';
-    const STORAGE_KEY = 'ae_cart_v3';
+    const GOOGLE_SHEET_ID = '1BPMWsd82dEqvu12atl3qqgs042VfxZnhsWVJG79rnY4';
+    const GOOGLE_SHEET_GID = '0';
+
+    const CART_STORAGE_KEY = 'ae_cart_v4';
+    const CUSTOMER_STORAGE_KEY = 'ae_customer_v1';
     const FREE_DELIVERY_THRESHOLD = 499;
     const STANDARD_DELIVERY_FEE = 40;
 
-    const CATEGORIES = [
-      'All Gear',
-      'Smartphones',
-      'Phone Covers',
-      'Tempered Glass',
-      'Speakers & Audio',
-      'Chargers & Power',
+    const LOCALITIES = [
+      'Aanchal / Champasari',
+      'Pradhan Nagar',
+      'Sevoke Road',
+      'Matigara',
+      'Hakim Para',
+      'Bagdogra',
+      'Store Pickup (FREE)',
     ];
 
-    const PRODUCTS = [
+    const CATEGORY_FALLBACK_IMAGES = {
+      smartphones: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=700&q=80',
+      'phone covers': 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=80',
+      'tempered glass': 'https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=700&q=80',
+      speakers: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80',
+      'speakers & audio': 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80',
+      chargers: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80',
+      default: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80',
+    };
+
+    // Built-in 12-Item Fallback Catalog (Used if Google Sheet is offline/private)
+    const DEFAULT_PRODUCTS = [
       {
-        id: 'phone-samsung-a55',
+        id: 'AE-101',
         name: 'Samsung Galaxy A55 5G',
         category: 'Smartphones',
         price: 36999,
-        variants: ['8GB / 128GB • Awesome Iceblue', '8GB / 256GB • Awesome Navy', '12GB / 256GB • Awesome Lilac'],
+        mrp: 42999,
+        variants: ['8GB / 128GB • Iceblue', '8GB / 256GB • Navy'],
         badge: '5G Flagship',
         image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Super AMOLED 120Hz display, 50MP OIS triple camera, metal frame & IP67 rating.',
       },
       {
-        id: 'phone-redmi-note13proplus',
+        id: 'AE-102',
         name: 'Redmi Note 13 Pro+ 5G',
         category: 'Smartphones',
         price: 29999,
-        variants: ['8GB / 256GB • Fusion Purple', '12GB / 256GB • Fusion Black', '12GB / 512GB • Fusion White'],
+        mrp: 33999,
+        variants: ['8GB / 256GB • Fusion Purple', '12GB / 512GB • Fusion Black'],
         badge: '200MP OIS',
         image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: '200MP OIS camera, 1.5K curved AMOLED display & 120W HyperCharge in box.',
       },
       {
-        id: 'phone-realme-narzo70pro',
+        id: 'AE-103',
         name: 'Realme Narzo 70 Pro 5G',
         category: 'Smartphones',
         price: 19999,
+        mrp: 24999,
         variants: ['8GB / 128GB • Glass Green', '8GB / 256GB • Glass Gold'],
         badge: 'Bestseller',
         image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Sony IMX890 OIS camera, 120Hz AMOLED screen & 67W SUPERVOOC charger.',
       },
       {
-        id: 'phone-nothing-2a',
+        id: 'AE-104',
         name: 'Nothing Phone (2a) 5G',
         category: 'Smartphones',
         price: 23999,
-        variants: ['8GB / 128GB • Black', '8GB / 256GB • White', '12GB / 256GB • Milk'],
+        mrp: 25999,
+        variants: ['8GB / 128GB • Black', '8GB / 256GB • White'],
         badge: 'Glyph LED',
         image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Iconic Glyph LED interface, Dimensity 7200 Pro 5G & clean Nothing OS.',
       },
       {
-        id: 'phone-iphone-15',
-        name: 'Apple iPhone 15',
-        category: 'Smartphones',
-        price: 69900,
-        variants: ['128GB • Black', '128GB • Blue', '256GB • Pink'],
-        badge: 'Sealed Box',
-        image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80',
-      },
-      {
-        id: 'cover-magsafe-clear',
-        name: 'MagSafe Anti-Yellow Crystal Cover',
-        category: 'Phone Covers',
-        price: 499,
-        variants: ['iPhone 15 / 14 / 13', 'Samsung S24 / A55', 'OnePlus 12 / 12R', 'Redmi Note 13 Pro+'],
-        badge: 'N52 Magnets',
-        image: 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=80',
-      },
-      {
-        id: 'cover-liquid-silicone',
-        name: 'Soft-Touch Liquid Silicone Case',
-        category: 'Phone Covers',
-        price: 349,
-        variants: ['Midnight Obsidian • All Models', 'Cyber Cobalt • All Models', 'Emerald Green • All Models'],
-        badge: 'Velvet Lined',
-        image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=700&q=80',
-      },
-      {
-        id: 'cover-rugged-armor',
-        name: 'Carbon Shockproof Armor Cover',
+        id: 'AE-201',
+        name: 'MagSafe Carbon Armor Cover',
         category: 'Phone Covers',
         price: 449,
-        variants: ['Samsung A55 / M35', 'Redmi / Poco 5G Series', 'Realme / Vivo 5G Series', 'iPhone 15 / 14 Pro'],
-        badge: 'Drop Tested',
-        image: 'https://images.unsplash.com/photo-1541877944-ac82a091518a?auto=format&fit=crop&w=700&q=80',
+        mrp: 899,
+        variants: ['iPhone 15 / 14 / 13', 'Samsung A55 / S24', 'OnePlus 12 / 12R', 'Redmi Note 13 Pro+'],
+        badge: 'Military Grade',
+        image: 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Shock-absorbing air-cushion corners, N52 magnetic ring & raised camera lip.',
       },
       {
-        id: 'glass-9h-edge',
+        id: 'AE-202',
+        name: 'Liquid Silicone Soft Case',
+        category: 'Phone Covers',
+        price: 299,
+        mrp: 599,
+        variants: ['Midnight Black • All Models', 'Cobalt Blue • All Models', 'Emerald Green • All Models'],
+        badge: 'Velvet Lined',
+        image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Microfiber soft inner lining with silky anti-slip grip for 200+ models.',
+      },
+      {
+        id: 'AE-301',
         name: '9H Sapphire Edge-to-Edge Glass',
         category: 'Tempered Glass',
         price: 249,
-        variants: ['iPhone 15 / 14 / 13', 'Samsung A55 / A35 / S24', 'Redmi Note 13 / 12 Series', 'Realme / Vivo / Oppo'],
+        mrp: 499,
+        variants: ['iPhone 15 / 14 / 13', 'Samsung A55 / M35 / S24', 'Redmi / Realme / Poco 5G'],
         badge: '0.33mm OG',
         image: 'https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Crystal-clear 9H hardness glass with oleophobic anti-smudge coating.',
       },
       {
-        id: 'glass-matte-gaming',
-        name: 'Matte Anti-Glare Esport Glass',
+        id: 'AE-302',
+        name: '28° Anti-Spy Privacy Tempered Glass',
         category: 'Tempered Glass',
-        price: 329,
-        variants: ['iPhone 15 / 14 / 13', 'OnePlus / iQOO Gaming', 'Redmi / Poco / Realme'],
-        badge: 'Zero Fingerprint',
-        image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=700&q=80',
-      },
-      {
-        id: 'glass-privacy-spy',
-        name: 'Anti-Spy 28° Privacy Tempered Glass',
-        category: 'Tempered Glass',
-        price: 399,
+        price: 349,
+        mrp: 699,
         variants: ['iPhone 15 / 14 / 13', 'Samsung S24 / A55', 'OnePlus 12 / Nord'],
-        badge: '28° Privacy',
-        image: 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=700&q=80',
+        badge: 'Anti-Spy',
+        image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Protects screen privacy from side angles in crowded buses and cafes.',
       },
       {
-        id: 'speaker-jbl-flip6',
+        id: 'AE-401',
         name: 'JBL Flip 6 Waterproof Bass Speaker',
         category: 'Speakers & Audio',
         price: 9499,
+        mrp: 11999,
         variants: ['Midnight Black', 'Squad Camo', 'Ocean Blue'],
         badge: 'IP67 Waterproof',
         image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: '2-way speaker system with racetrack driver, deep bass radiators & PartyBoost.',
       },
       {
-        id: 'speaker-boat-stone1200',
-        name: 'boAt Stone 1200 14W RGB Party Speaker',
+        id: 'AE-402',
+        name: 'boAt Stone 1200F 14W RGB Speaker',
         category: 'Speakers & Audio',
-        price: 3299,
-        variants: ['Active Black', 'Raging Red'],
-        badge: '14W Bass',
+        price: 2999,
+        mrp: 4999,
+        variants: ['Active Black', 'Fiery Red'],
+        badge: 'Party Bass',
         image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: '14W stereo sound, dynamic RGB LED rings, IPX7 splashproof & 9H playback.',
       },
       {
-        id: 'speaker-marshall-emberton2',
+        id: 'AE-403',
         name: 'Marshall Emberton II 360° Speaker',
         category: 'Speakers & Audio',
         price: 14999,
+        mrp: 17999,
         variants: ['Black & Brass', 'Cream'],
         badge: '30H Playtime',
         image: 'https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'True Stereophonic 360° multi-directional Marshall signature sound.',
       },
       {
-        id: 'power-65w-gan',
-        name: '65W GaN Dual USB-C SuperFast Charger',
+        id: 'AE-501',
+        name: '65W GaN Dual-Port SuperFast Charger',
         category: 'Chargers & Power',
-        price: 1499,
-        variants: ['65W GaN Adapter Only', '65W GaN + 100W Braided PD Cable'],
+        price: 1399,
+        mrp: 2299,
+        variants: ['65W GaN Adapter', '65W GaN + 100W PD Cable'],
         badge: 'GaN Tech',
         image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80',
+        inStock: true,
+        description: 'Compact Gallium Nitride fast charger for smartphones, tablets & USB-C laptops.',
       },
     ];
 
     // ==========================================
-    // 2. STATE & PERSISTENCE (`ae_cart_v3`)
+    // 2. APPLICATION STATE & STORAGE HELPERS
     // ==========================================
     let state = {
+      products: [...DEFAULT_PRODUCTS],
       selectedCategory: 'All Gear',
       searchQuery: '',
       selectedVariants: {},
       cart: [],
+      isSheetSynced: false,
     };
+
+    function getFallbackImageForCategory(category) {
+      const key = String(category || '').trim().toLowerCase();
+      return CATEGORY_FALLBACK_IMAGES[key] || CATEGORY_FALLBACK_IMAGES.default;
+    }
+
+    function formatINR(num) {
+      return Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function triggerHaptic(ms = 15) {
+      if (navigator && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(ms);
+        } catch (e) {}
+      }
+    }
 
     function loadCartFromStorage() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) state.cart = parsed;
@@ -1704,140 +1417,229 @@
 
     function saveCartToStorage() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
-      } catch (e) {
-        // Ignore storage errors
-      }
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+      } catch (e) {}
     }
 
-    function formatINR(num) {
-      return Number(num || 0).toLocaleString('en-IN');
+    function loadSavedCustomer() {
+      try {
+        const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && typeof data === 'object') {
+          const nameInput = document.getElementById('customerName');
+          const addressInput = document.getElementById('customerAddress');
+          const localitySelect = document.getElementById('localitySelect');
+          if (nameInput && data.name) nameInput.value = data.name;
+          if (addressInput && data.address) addressInput.value = data.address;
+          if (localitySelect && data.locality && LOCALITIES.includes(data.locality)) {
+            localitySelect.value = data.locality;
+          }
+        }
+      } catch (e) {}
     }
 
-    function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
+    function saveCustomerDetails(name, locality, address) {
+      try {
+        localStorage.setItem(
+          CUSTOMER_STORAGE_KEY,
+          JSON.stringify({ name, locality, address })
+        );
+      } catch (e) {}
     }
 
     // ==========================================
-    // 3. INITIALIZATION
+    // 3. HARDCODED CORS-EXEMPT JSONP GOOGLE SHEET LOADER
+    // ==========================================
+    let sheetSyncTimeoutId = null;
+    let activeJsonpScript = null;
+
+    function updateSheetStatusPill(status, label) {
+      const dot = document.getElementById('sheetStatusDot');
+      const text = document.getElementById('sheetStatusText');
+      if (!dot || !text) return;
+
+      text.textContent = label;
+      if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      } else if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-cod';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-cyan-neon';
+      }
+    }
+
+    function parseSheetNumber(val) {
+      if (typeof val === 'number') return isFinite(val) ? val : 0;
+      const cleaned = String(val || '').replace(/[^0-9.]/g, '');
+      const num = parseFloat(cleaned);
+      return isFinite(num) ? num : 0;
+    }
+
+    function parseStockBoolean(val) {
+      const s = String(val ?? 'YES').trim().toUpperCase();
+      if (!s) return true;
+      return !['NO', 'FALSE', '0', 'OUT', 'OUT OF STOCK', 'UNAVAILABLE'].includes(s);
+    }
+
+    // Global JSONP callback invoked by Google Visualization API (`gviz/tq`)
+    window.handleSheetGviz = function (response) {
+      if (sheetSyncTimeoutId) {
+        clearTimeout(sheetSyncTimeoutId);
+        sheetSyncTimeoutId = null;
+      }
+
+      try {
+        if (!response || response.status === 'error' || !response.table || !Array.isArray(response.table.rows)) {
+          throw new Error('Invalid sheet response');
+        }
+
+        const cols = (response.table.cols || []).map((c, idx) =>
+          String(c.label || c.id || `col_${idx}`).trim().toLowerCase()
+        );
+
+        let rows = response.table.rows || [];
+        // If Google didn't auto-detect header labels (labels are A, B, C...), treat row 0 as headers
+        const hasNamedHeaders = cols.some((c) => ['name', 'price', 'category'].includes(c));
+        let headerMap = cols;
+
+        if (!hasNamedHeaders && rows.length > 0 && rows[0].c) {
+          headerMap = rows[0].c.map((cell, idx) =>
+            String(cell && cell.v != null ? cell.v : `col_${idx}`).trim().toLowerCase()
+          );
+          rows = rows.slice(1);
+        }
+
+        const parsedProducts = [];
+
+        rows.forEach((row, rIdx) => {
+          if (!row || !Array.isArray(row.c)) return;
+          const record = {};
+          headerMap.forEach((key, cIdx) => {
+            const cell = row.c[cIdx];
+            const rawVal = cell && cell.v !== null && cell.v !== undefined ? cell.v : '';
+            record[key] = rawVal;
+          });
+
+          const name = String(record.name || '').trim();
+          const price = parseSheetNumber(record.price);
+          if (!name || price <= 0) return;
+
+          const id = String(record.id || `GS-${rIdx + 1}`).trim();
+          const category = String(record.category || 'Accessories').trim();
+          const mrpRaw = parseSheetNumber(record.mrp);
+          const mrp = mrpRaw > price ? mrpRaw : 0;
+
+          const variantsStr = String(record.variants || '').trim();
+          const variants = variantsStr
+            ? variantsStr.split('|').map((v) => v.trim()).filter(Boolean)
+            : [];
+
+          const badge = String(record.badge || 'COD Available').trim();
+          const imgRaw = String(record.image || '').trim();
+          const image = imgRaw.startsWith('http') ? imgRaw : getFallbackImageForCategory(category);
+          const inStock = parseStockBoolean(record.in_stock ?? record.instock ?? record.stock);
+          const description = String(record.description || '').trim();
+
+          parsedProducts.push({
+            id,
+            name,
+            category,
+            price,
+            mrp,
+            variants,
+            badge,
+            image,
+            inStock,
+            description,
+          });
+        });
+
+        if (parsedProducts.length > 0) {
+          state.products = parsedProducts;
+          state.isSheetSynced = true;
+          initializeVariantSelections();
+          renderCategoryTabs();
+          renderProducts();
+          updateSheetStatusPill('synced', `Live Sheet Synced (${parsedProducts.length})`);
+        } else {
+          throw new Error('Sheet returned 0 valid products');
+        }
+      } catch (err) {
+        state.isSheetSynced = false;
+        updateSheetStatusPill('fallback', 'Store Catalog Ready');
+      }
+    };
+
+    function syncGoogleSheetCatalog(manual = false) {
+      updateSheetStatusPill('syncing', 'Syncing Catalog...');
+
+      if (sheetSyncTimeoutId) clearTimeout(sheetSyncTimeoutId);
+      if (activeJsonpScript && activeJsonpScript.parentNode) {
+        activeJsonpScript.parentNode.removeChild(activeJsonpScript);
+      }
+
+      // 5-second automatic fallback if sheet is private, offline, or slow
+      sheetSyncTimeoutId = setTimeout(() => {
+        if (!state.isSheetSynced) {
+          updateSheetStatusPill('fallback', 'Store Catalog Ready');
+        }
+      }, 5000);
+
+      const cacheBuster = Date.now();
+      const script = document.createElement('script');
+      script.src = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:handleSheetGviz&gid=${GOOGLE_SHEET_GID}&_=${cacheBuster}`;
+      script.async = true;
+      script.onerror = () => {
+        if (sheetSyncTimeoutId) clearTimeout(sheetSyncTimeoutId);
+        updateSheetStatusPill('fallback', 'Store Catalog Ready');
+        if (manual) showToast('Using offline store catalog');
+      };
+
+      activeJsonpScript = script;
+      document.body.appendChild(script);
+    }
+
+    function initializeVariantSelections() {
+      state.products.forEach((p) => {
+        if (Array.isArray(p.variants) && p.variants.length > 0) {
+          if (!state.selectedVariants[p.id] || !p.variants.includes(state.selectedVariants[p.id])) {
+            state.selectedVariants[p.id] = p.variants[0];
+          }
+        } else {
+          state.selectedVariants[p.id] = '';
+        }
+      });
+    }
+
+    // ==========================================
+    // 4. INITIALIZATION
     // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
-      PRODUCTS.forEach((p) => {
-        state.selectedVariants[p.id] = p.variants[0];
-      });
+      initializeVariantSelections();
       loadCartFromStorage();
+      loadSavedCustomer();
+      renderLocalityChips();
+      handleLocalityChange(document.getElementById('localitySelect')?.value || LOCALITIES[0], false);
       renderCategoryTabs();
       renderProducts();
       renderCart();
       setupSearchListeners();
-      initAmbientCanvas();
       initScrollChoreography();
-      initMetricCounters();
       refreshIcons();
+
+      // Trigger CORS-exempt JSONP Google Sheet sync
+      syncGoogleSheetCatalog(false);
     });
 
     // ==========================================
-    // 4. AMBIENT PARTICLE CONSTELLATION CANVAS
-    // ==========================================
-    let scrollVelocity = 0;
-
-    function initAmbientCanvas() {
-      const canvas = document.getElementById('ambientCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const mouse = { x: width * 0.5, y: height * 0.35 };
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      }, { passive: true });
-
-      const count = Math.min(60, Math.floor((width * height) / 24000));
-      const particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 1.8 + 0.7,
-        color: Math.random() > 0.45 ? 'rgba(34, 211, 238, 0.55)' : 'rgba(59, 130, 246, 0.55)',
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-
-        // Subtle interactive light beam following pointer
-        const beam = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 340);
-        beam.addColorStop(0, 'rgba(6, 182, 212, 0.08)');
-        beam.addColorStop(0.5, 'rgba(59, 130, 246, 0.03)');
-        beam.addColorStop(1, 'transparent');
-        ctx.fillStyle = beam;
-        ctx.fillRect(0, 0, width, height);
-
-        const speedBoost = 1 + Math.min(4, Math.abs(scrollVelocity) * 0.08);
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx * speedBoost;
-          p.y += p.vy * speedBoost - scrollVelocity * 0.03;
-
-          if (p.x < 0) p.x = width;
-          if (p.x > width) p.x = 0;
-          if (p.y < 0) p.y = height;
-          if (p.y > height) p.y = 0;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-
-          for (let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const dx = p.x - p2.x;
-            const dy = p.y - p2.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 130) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 130) * 0.14})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
-        }
-
-        scrollVelocity *= 0.9;
-        requestAnimationFrame(draw);
-      }
-
-      draw();
-    }
-
-    // ==========================================
-    // 5. CINEMA-GRADE SCROLL CHOREOGRAPHY (rAF)
+    // 5. SCROLL PARALLAX & TIMELINE CHOREOGRAPHY
     // ==========================================
     function clamp(val, min, max) {
       return Math.min(max, Math.max(min, val));
     }
 
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
-
     function initScrollChoreography() {
-      let lastScrollY = window.scrollY;
-      let currentProgress = 0;
-
       const progressBeam = document.getElementById('scrollProgressBeam');
       const navbar = document.getElementById('mainNavbar');
       const navbarInner = document.getElementById('navbarInner');
@@ -1847,189 +1649,83 @@
       const wordTop = document.getElementById('parallaxWordTop');
       const wordBottom = document.getElementById('parallaxWordBottom');
 
-      const stageSection = document.getElementById('hardware-stage');
-      const stagePercentLabel = document.getElementById('stagePercentLabel');
-      const stageProgressBar = document.getElementById('stageProgressBar');
-      const stagePhaseBadge = document.getElementById('stagePhaseBadge');
-      const stageGlowAura = document.getElementById('stageGlowAura');
-
-      const assembly = document.getElementById('hardwareAssembly');
-      const hwGlass = document.getElementById('hwTemperedGlass');
-      const hwCamera = document.getElementById('hwCameraRing');
-      const hwCore = document.getElementById('hwCorePhone');
-      const hwBack = document.getElementById('hwBackCover');
-      const hwSpeaker = document.getElementById('hwOrbitSpeaker');
-      const hwCharger = document.getElementById('hwOrbitCharger');
-
-      const hudCards = [
-        document.getElementById('hudStage0'),
-        document.getElementById('hudStage1'),
-        document.getElementById('hudStage2'),
-        document.getElementById('hudStage3'),
-      ];
-      const stepPills = [
-        document.getElementById('stepPill0'),
-        document.getElementById('stepPill1'),
-        document.getElementById('stepPill2'),
-        document.getElementById('stepPill3'),
-      ];
+      const heroRig = document.getElementById('hero3dRig');
+      const layerCase = document.getElementById('heroLayerCase');
+      const layerPhone = document.getElementById('heroLayerPhone');
+      const layerGlass = document.getElementById('heroLayerGlass');
+      const layerSpeaker = document.getElementById('heroLayerSpeaker');
 
       const timelineContainer = document.getElementById('codTimelineContainer');
       const timelineLine = document.getElementById('timelineEnergyLine');
       const timelineSteps = document.querySelectorAll('.timeline-step');
 
-      let activeStageIndex = -1;
+      // Cursor tilt on 3D hero hardware rig
+      if (heroRig) {
+        heroRig.addEventListener('mousemove', (e) => {
+          const rect = heroRig.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          heroRig.style.transform = `rotateX(${(-ny * 14).toFixed(1)}deg) rotateY(${(nx * 18).toFixed(1)}deg)`;
+        });
+        heroRig.addEventListener('mouseleave', () => {
+          heroRig.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
 
-      function updateOnFrame() {
+      function onFrame() {
         const scrollY = window.scrollY;
-        scrollVelocity = scrollY - lastScrollY;
-        lastScrollY = scrollY;
-
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const globalPct = docHeight > 0 ? clamp(scrollY / docHeight, 0, 1) : 0;
+        const pct = docHeight > 0 ? clamp(scrollY / docHeight, 0, 1) : 0;
 
-        // 1. Top Neon Progress Beam & Scroll-to-Top SVG Ring
         if (progressBeam) {
-          progressBeam.style.width = `${(globalPct * 100).toFixed(2)}%`;
+          progressBeam.style.width = `${(pct * 100).toFixed(2)}%`;
         }
+
         if (scrollTopBtn && scrollTopRing) {
           const circumference = 125.66;
-          scrollTopRing.style.strokeDashoffset = (circumference * (1 - globalPct)).toFixed(2);
-          if (scrollY > 420) {
+          scrollTopRing.style.strokeDashoffset = (circumference * (1 - pct)).toFixed(2);
+          if (scrollY > 380) {
             scrollTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
           } else {
             scrollTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
           }
         }
 
-        // Navbar compression & neon border glow
         if (navbar && navbarInner) {
-          if (scrollY > 60) {
-            navbar.classList.replace('py-3', 'py-2');
+          if (scrollY > 50) {
             navbarInner.classList.add('shadow-neon', 'border-cyan-neon/30');
           } else {
-            navbar.classList.replace('py-2', 'py-3');
             navbarInner.classList.remove('shadow-neon', 'border-cyan-neon/30');
           }
         }
 
-        // 2. Hero Dual Opposite-Axis Giant Background Words
+        // Giant Opposite-Axis Parallax Words
         if (wordTop && wordBottom) {
-          const offset = scrollY * 0.35;
+          const offset = scrollY * 0.3;
           wordTop.style.transform = `translate3d(${-offset}px, 0, 0)`;
           wordBottom.style.transform = `translate3d(${offset}px, 0, 0)`;
         }
 
-        // 3. 320vh Sticky 3D Exploded-View Hardware Stage
-        if (stageSection && assembly) {
-          const rect = stageSection.getBoundingClientRect();
-          const scrollableDistance = rect.height - window.innerHeight;
-          const rawProgress = scrollableDistance > 0 ? clamp(-rect.top / scrollableDistance, 0, 1) : 0;
-
-          // Smooth damping
-          currentProgress = lerp(currentProgress, rawProgress, 0.14);
-          const p = currentProgress;
-
-          const pctInt = Math.round(p * 100);
-          if (stagePercentLabel) stagePercentLabel.textContent = `${String(pctInt).padStart(2, '0')}%`;
-          if (stageProgressBar) stageProgressBar.style.width = `${pctInt}%`;
-
-          // Determine active stage (0..3)
-          const stageIdx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
-          if (stageIdx !== activeStageIndex) {
-            activeStageIndex = stageIdx;
-            if (stagePhaseBadge) stagePhaseBadge.textContent = `0${stageIdx + 1} / 04`;
-
-            hudCards.forEach((card, idx) => {
-              if (!card) return;
-              if (idx === stageIdx) {
-                card.classList.remove('hidden');
-                requestAnimationFrame(() => {
-                  card.classList.remove('opacity-0');
-                  card.classList.add('opacity-100');
-                });
-              } else {
-                card.classList.add('opacity-0', 'hidden');
-                card.classList.remove('opacity-100');
-              }
-            });
-
-            stepPills.forEach((pill, idx) => {
-              if (!pill) return;
-              pill.className =
-                idx <= stageIdx
-                  ? 'h-1.5 rounded-full bg-gradient-to-r from-cobalt to-cyan-neon transition-all'
-                  : 'h-1.5 rounded-full bg-white/15 transition-all';
-            });
-
-            if (stageGlowAura) {
-              const auraColors = ['bg-cobalt/25', 'bg-cyan-neon/25', 'bg-emerald-cod/20', 'bg-cobalt/30'];
-              stageGlowAura.className = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full ${auraColors[stageIdx]} blur-[120px] pointer-events-none transition-colors duration-500`;
-            }
-          }
-
-          // 3D Assembly Rotation (Pitch & Yaw)
-          const rotY = Math.sin(p * Math.PI * 1.35) * 28 - 10;
-          const rotX = Math.cos(p * Math.PI) * 10 + 4;
-          assembly.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-
-          // Explosion separation factors
-          const glassLift = clamp((p - 0.12) / 0.35, 0, 1);
-          const cameraLift = clamp((p - 0.22) / 0.35, 0, 1);
-          const backCoverDrop = clamp((p - 0.42) / 0.35, 0, 1);
-          const orbitReveal = clamp((p - 0.68) / 0.25, 0, 1);
-
-          // Layer 1 (Front): 9H Sapphire Tempered Glass lifting forward & angled
-          if (hwGlass) {
-            const z = 18 + glassLift * 135;
-            const y = -glassLift * 28;
-            const x = glassLift * 22;
-            hwGlass.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px)`;
-          }
-
-          // Layer 2: CNC Metal Camera Lens Protector Ring detaching upward
-          if (hwCamera) {
-            const z = 10 + cameraLift * 88;
-            const y = -cameraLift * 46;
-            const x = -cameraLift * 24;
-            hwCamera.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px)`;
-          }
-
-          // Layer 3: Core Flagship 5G Phone
-          if (hwCore) {
-            hwCore.style.transform = `translate3d(0, 0, 0)`;
-          }
-
-          // Layer 4 (Back): Shockproof MagSafe Carbon Armor Cover separating backward
-          if (hwBack) {
-            const z = -16 - backCoverDrop * 125;
-            const y = backCoverDrop * 34;
-            const x = -backCoverDrop * 26;
-            hwBack.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px)`;
-          }
-
-          // Layer 5 (Orbit): 360° Speaker & 65W GaN Charger orbiting into view
-          if (hwSpeaker && hwCharger) {
-            hwSpeaker.style.opacity = orbitReveal.toFixed(2);
-            hwSpeaker.style.transform = `translate3d(${(-32 + orbitReveal * 16).toFixed(1)}px, ${(36 - orbitReveal * 36).toFixed(1)}px, ${(orbitReveal * 75).toFixed(1)}px) scale(${(0.8 + orbitReveal * 0.2).toFixed(2)})`;
-
-            hwCharger.style.opacity = orbitReveal.toFixed(2);
-            hwCharger.style.transform = `translate3d(${(32 - orbitReveal * 16).toFixed(1)}px, ${(-36 + orbitReveal * 36).toFixed(1)}px, ${(orbitReveal * 75).toFixed(1)}px) scale(${(0.8 + orbitReveal * 0.2).toFixed(2)})`;
-          }
+        // 3D Hero Floating Layers Scroll Parallax
+        if (scrollY < 900) {
+          const s = scrollY * 0.06;
+          if (layerCase) layerCase.style.transform = `translateZ(-35px) translateY(${(-s * 0.7).toFixed(1)}px) rotate(${(-8 - s * 0.12).toFixed(1)}deg)`;
+          if (layerPhone) layerPhone.style.transform = `translateZ(20px) translateY(${(-s * 0.3).toFixed(1)}px)`;
+          if (layerGlass) layerGlass.style.transform = `translateZ(55px) translateY(${(-s * 1.1).toFixed(1)}px) rotate(${(6 + s * 0.15).toFixed(1)}deg)`;
+          if (layerSpeaker) layerSpeaker.style.transform = `translateZ(45px) translateY(${(-s * 0.9).toFixed(1)}px) rotate(${(-4 - s * 0.1).toFixed(1)}deg)`;
         }
 
-        // 6. Self-Drawing SVG Neon Timeline Line
+        // Self-Drawing SVG COD Timeline
         if (timelineContainer && timelineLine) {
           const tRect = timelineContainer.getBoundingClientRect();
-          const viewMid = window.innerHeight * 0.72;
+          const viewMid = window.innerHeight * 0.75;
           const tProg = clamp((viewMid - tRect.top) / tRect.height, 0, 1);
-          const totalLen = 400;
-          timelineLine.style.strokeDashoffset = (totalLen * (1 - tProg)).toFixed(1);
+          timelineLine.style.strokeDashoffset = (400 * (1 - tProg)).toFixed(1);
 
           timelineSteps.forEach((stepEl, idx) => {
             const node = stepEl.querySelector('.step-node');
             if (!node) return;
-            const threshold = (idx + 0.35) / timelineSteps.length;
+            const threshold = (idx + 0.3) / timelineSteps.length;
             if (tProg >= threshold) {
               node.classList.remove('border-slate-600', 'text-slate-400');
               node.classList.add('border-cyan-neon', 'text-cyan-light', 'shadow-cyanGlow');
@@ -2040,63 +1736,14 @@
           });
         }
 
-        requestAnimationFrame(updateOnFrame);
+        requestAnimationFrame(onFrame);
       }
 
-      requestAnimationFrame(updateOnFrame);
-    }
-
-    function jumpToCategory(categoryName) {
-      selectCategory(categoryName);
-      const catalogEl = document.getElementById('catalog');
-      if (catalogEl) {
-        catalogEl.scrollIntoView({ behavior: 'smooth' });
-      }
+      requestAnimationFrame(onFrame);
     }
 
     // ==========================================
-    // 6. ANIMATED METRIC COUNTERS ON SCROLL
-    // ==========================================
-    function initMetricCounters() {
-      const strip = document.getElementById('metricsStrip');
-      if (!strip) return;
-
-      let animated = false;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !animated) {
-              animated = true;
-              document.querySelectorAll('.metric-counter').forEach((el) => {
-                const target = parseFloat(el.dataset.target || '0');
-                const decimals = parseInt(el.dataset.decimals || '0', 10);
-                const suffix = el.dataset.suffix || '';
-                const duration = 1500;
-                const start = performance.now();
-
-                function tick(now) {
-                  const elapsed = now - start;
-                  const t = clamp(elapsed / duration, 0, 1);
-                  const eased = 1 - Math.pow(1 - t, 3);
-                  const val = target * eased;
-                  el.textContent =
-                    (decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-IN')) + suffix;
-                  if (t < 1) requestAnimationFrame(tick);
-                }
-
-                requestAnimationFrame(tick);
-              });
-            }
-          });
-        },
-        { threshold: 0.35 }
-      );
-
-      observer.observe(strip);
-    }
-
-    // ==========================================
-    // 7. PRODUCT CATALOG, 3D TILT & FLYING ORB
+    // 6. PRODUCT CATALOG, SEARCH & 3D CARD EFFECTS
     // ==========================================
     let cardRevealObserver = null;
 
@@ -2145,26 +1792,41 @@
       renderProducts();
     }
 
+    function getDynamicCategories() {
+      const seen = new Set(['All Gear']);
+      state.products.forEach((p) => {
+        if (p.category) seen.add(p.category);
+      });
+      return Array.from(seen);
+    }
+
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabs');
       if (!container) return;
 
-      container.innerHTML = CATEGORIES.map((cat) => {
-        const active = state.selectedCategory === cat;
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
-              active
-                ? 'bg-gradient-to-r from-cobalt to-cyan-neon text-obsidian font-bold shadow-cyanGlow'
-                : 'glass-panel text-slate-300 hover:text-white hover:border-cyan-neon/40'
-            }"
-          >
-            ${cat}
-          </button>
-        `;
-      }).join('');
+      const categories = getDynamicCategories();
+      if (!categories.includes(state.selectedCategory)) {
+        state.selectedCategory = 'All Gear';
+      }
+
+      container.innerHTML = categories
+        .map((cat) => {
+          const active = state.selectedCategory === cat;
+          return `
+            <button
+              type="button"
+              onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                active
+                  ? 'bg-gradient-to-r from-cobalt to-cyan-neon text-obsidian font-extrabold shadow-cyanGlow'
+                  : 'glass-panel text-slate-300 hover:text-white hover:border-cyan-neon/40'
+              }"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        })
+        .join('');
     }
 
     function handleVariantChange(productId, value) {
@@ -2180,13 +1842,14 @@
       if (!grid) return;
 
       const q = state.searchQuery.trim().toLowerCase();
-      const filtered = PRODUCTS.filter((p) => {
+      const filtered = state.products.filter((p) => {
         const catMatch = state.selectedCategory === 'All Gear' || p.category === state.selectedCategory;
         const queryMatch =
           !q ||
           p.name.toLowerCase().includes(q) ||
           p.category.toLowerCase().includes(q) ||
-          p.variants.some((v) => v.toLowerCase().includes(q));
+          (p.description && p.description.toLowerCase().includes(q)) ||
+          (Array.isArray(p.variants) && p.variants.some((v) => v.toLowerCase().includes(q)));
         return catMatch && queryMatch;
       });
 
@@ -2194,9 +1857,9 @@
       if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
       if (countLabel) {
         countLabel.textContent =
-          filtered.length === PRODUCTS.length
-            ? `SHOWING ALL ${PRODUCTS.length} PRODUCTS`
-            : `SHOWING ${filtered.length} OF ${PRODUCTS.length} PRODUCTS`;
+          filtered.length === state.products.length
+            ? `SHOWING ALL ${state.products.length} PRODUCTS`
+            : `SHOWING ${filtered.length} OF ${state.products.length} PRODUCTS`;
       }
 
       if (filtered.length === 0) {
@@ -2211,7 +1874,10 @@
 
       grid.innerHTML = filtered
         .map((product, index) => {
-          const activeVariant = state.selectedVariants[product.id] || product.variants[0];
+          const hasVariants = Array.isArray(product.variants) && product.variants.length > 0;
+          const activeVariant = hasVariants
+            ? state.selectedVariants[product.id] || product.variants[0]
+            : '';
           const cartKey = `${product.id}::${activeVariant}`;
           const existingItem = state.cart.find((item) => item.key === cartKey);
           const qty = existingItem ? existingItem.qty : 0;
@@ -2219,95 +1885,159 @@
             product.name
           )}`;
 
+          const discountPct =
+            product.mrp > product.price
+              ? Math.round(((product.mrp - product.price) / product.mrp) * 100)
+              : 0;
+
           return `
             <article
-              style="transition-delay: ${Math.min(index % 4, 3) * 70}ms"
-              class="product-card-3d glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-cyan-neon/45 hover:shadow-cyanGlow"
+              style="transition-delay: ${Math.min(index % 4, 3) * 60}ms"
+              class="product-card-3d glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-cyan-neon/45 hover:shadow-cyanGlow ${
+                !product.inStock ? 'opacity-75' : ''
+              }"
             >
               <div class="card-glare"></div>
 
               <div class="relative z-10">
+                <!-- Product Image -->
                 <div class="relative aspect-[4/3] bg-obsidian overflow-hidden">
                   <img
-                    src="${product.image}"
+                    src="${escapeHtml(product.image)}"
                     onerror="this.onerror=null;this.src='${fallbackImg}';"
-                    alt="${product.name}"
+                    alt="${escapeHtml(product.name)}"
                     loading="lazy"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
+                      !product.inStock ? 'grayscale' : ''
+                    }"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
                   <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-panel font-mono text-[10px] font-bold text-cyan-light">
-                    ${product.badge}
+                    ${escapeHtml(product.badge)}
                   </span>
-                  <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-emerald-cod text-obsidian font-mono text-[10px] font-extrabold">
-                    COD OK
+                  ${
+                    discountPct > 0
+                      ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded-lg bg-cobalt text-white font-mono text-[10px] font-bold">
+                          ${discountPct}% OFF
+                        </span>`
+                      : ''
+                  }
+                  <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg ${
+                    product.inStock
+                      ? 'bg-emerald-cod text-obsidian'
+                      : 'bg-red-500 text-white'
+                  } font-mono text-[10px] font-extrabold">
+                    ${product.inStock ? 'COD READY' : 'OUT OF STOCK'}
                   </span>
                 </div>
 
-                <div class="p-5 pb-3 space-y-2.5">
+                <!-- Title, Description & Variant Selector -->
+                <div class="p-4 sm:p-5 pb-3 space-y-2.5">
                   <div>
                     <p class="font-mono text-[10px] font-bold text-cyan-light uppercase tracking-wider">
-                      ${product.category}
+                      ${escapeHtml(product.category)}
                     </p>
                     <h3 class="font-display text-lg font-bold text-white mt-0.5 leading-snug">
-                      ${product.name}
+                      ${escapeHtml(product.name)}
                     </h3>
+                    ${
+                      product.description
+                        ? `<p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">${escapeHtml(
+                            product.description
+                          )}</p>`
+                        : ''
+                    }
                   </div>
 
-                  <div>
-                    <label class="block font-mono text-[10px] text-slate-400 uppercase mb-1">
-                      Model / Variant
-                    </label>
-                    <select
-                      onchange="handleVariantChange('${product.id}', this.value)"
-                      class="w-full px-3 py-2 text-xs font-medium bg-obsidian/90 border border-white/15 rounded-xl text-slate-200 focus:outline-none focus:border-cyan-neon"
-                    >
-                      ${product.variants
-                        .map(
-                          (v) =>
-                            `<option value="${v.replace(/"/g, '&quot;')}" ${
-                              v === activeVariant ? 'selected' : ''
-                            }>${v}</option>`
-                        )
-                        .join('')}
-                    </select>
-                  </div>
+                  ${
+                    hasVariants
+                      ? `<div>
+                          <label class="block font-mono text-[10px] text-slate-400 uppercase mb-1">
+                            Select Variant / Model
+                          </label>
+                          <select
+                            onchange="handleVariantChange('${escapeHtml(product.id)}', this.value)"
+                            ${!product.inStock ? 'disabled' : ''}
+                            class="w-full px-3 py-2 text-xs font-medium bg-obsidian/95 border border-white/15 rounded-xl text-slate-200 focus:outline-none focus:border-cyan-neon"
+                          >
+                            ${product.variants
+                              .map(
+                                (v) =>
+                                  `<option value="${escapeHtml(v)}" ${
+                                    v === activeVariant ? 'selected' : ''
+                                  }>${escapeHtml(v)}</option>`
+                              )
+                              .join('')}
+                          </select>
+                        </div>`
+                      : ''
+                  }
                 </div>
               </div>
 
-              <div class="relative z-10 px-5 pb-5 pt-2 flex items-center justify-between gap-3">
-                <div>
-                  <span class="font-mono text-[10px] text-slate-400 uppercase block">COD Price</span>
-                  <span class="font-mono text-lg font-bold text-white">₹${formatINR(product.price)}</span>
+              <!-- Price + Mobile-First "+ Add" & "⚡ Quick COD" Actions -->
+              <div class="relative z-10 px-4 sm:px-5 pb-4 sm:pb-5 pt-2 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <div>
+                    <span class="font-mono text-lg sm:text-xl font-bold text-white">₹${formatINR(product.price)}</span>
+                    ${
+                      product.mrp > product.price
+                        ? `<span class="font-mono text-xs text-slate-500 line-through ml-1.5">₹${formatINR(
+                            product.mrp
+                          )}</span>`
+                        : ''
+                    }
+                  </div>
+                  <span class="font-mono text-[10px] text-emerald-cod">Pay on Delivery</span>
                 </div>
 
                 ${
-                  qty === 0
+                  !product.inStock
                     ? `<button
                         type="button"
-                        onclick="addToCart('${product.id}', this)"
-                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cobalt-dark to-cobalt hover:from-cobalt hover:to-cyan-neon hover:text-obsidian text-white text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-neon"
+                        disabled
+                        class="w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-500 font-mono text-xs font-bold cursor-not-allowed"
                       >
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>Add to Cart</span>
+                        CURRENTLY OUT OF STOCK
                       </button>`
-                    : `<div class="inline-flex items-center gap-2 bg-obsidian border border-cyan-neon/40 rounded-xl p-1">
+                    : `<div class="grid grid-cols-12 gap-2">
+                        ${
+                          qty === 0
+                            ? `<button
+                                type="button"
+                                onclick="addToCart('${escapeHtml(product.id)}', this)"
+                                class="col-span-5 h-10 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
+                              >
+                                <i data-lucide="plus" class="w-3.5 h-3.5 text-cyan-light"></i>
+                                <span>Add</span>
+                              </button>`
+                            : `<div class="col-span-5 h-10 inline-flex items-center justify-between bg-obsidian border border-cyan-neon/45 rounded-xl px-1">
+                                <button
+                                  type="button"
+                                  onclick="updateCartItemQty('${encodeURIComponent(cartKey)}', -1)"
+                                  aria-label="Decrease quantity"
+                                  class="w-7 h-7 rounded-lg bg-white/5 text-white hover:bg-white/15 flex items-center justify-center cursor-pointer"
+                                >
+                                  <i data-lucide="minus" class="w-3 h-3"></i>
+                                </button>
+                                <span class="font-mono text-xs font-bold text-cyan-light">${qty}</span>
+                                <button
+                                  type="button"
+                                  onclick="updateCartItemQty('${encodeURIComponent(cartKey)}', 1, this)"
+                                  aria-label="Increase quantity"
+                                  class="w-7 h-7 rounded-lg bg-cyan-neon text-obsidian flex items-center justify-center cursor-pointer"
+                                >
+                                  <i data-lucide="plus" class="w-3 h-3"></i>
+                                </button>
+                              </div>`
+                        }
+
                         <button
                           type="button"
-                          onclick="updateCartItemQty('${encodeURIComponent(cartKey)}', -1)"
-                          aria-label="Decrease quantity"
-                          class="w-8 h-8 rounded-lg bg-white/5 text-white hover:bg-white/15 flex items-center justify-center font-bold transition-colors cursor-pointer"
+                          onclick="quickCODOrder('${escapeHtml(product.id)}')"
+                          class="col-span-7 h-10 rounded-xl bg-gradient-to-r from-emerald-cod to-cyan-neon text-obsidian font-extrabold text-xs flex items-center justify-center gap-1 shadow-md hover:brightness-110 transition-all active:scale-95 cursor-pointer"
                         >
-                          <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <span class="font-mono min-w-[22px] text-center text-sm font-bold text-cyan-light">${qty}</span>
-                        <button
-                          type="button"
-                          onclick="updateCartItemQty('${encodeURIComponent(cartKey)}', 1, this)"
-                          aria-label="Increase quantity"
-                          class="w-8 h-8 rounded-lg bg-cyan-neon text-obsidian hover:brightness-110 flex items-center justify-center font-bold transition-colors cursor-pointer"
-                        >
-                          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                          <span>⚡ Quick COD</span>
                         </button>
                       </div>`
                 }
@@ -2334,26 +2064,23 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.08 }
       );
 
       cards.forEach((card) => {
         cardRevealObserver.observe(card);
 
-        // 3D Cursor Tilt & Dynamic Radial Glare
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -6;
-          const rotateY = ((x - centerX) / centerX) * 6;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
 
           card.classList.add('is-tilting');
           card.style.setProperty('--mouse-x', `${x}px`);
           card.style.setProperty('--mouse-y', `${y}px`);
-          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) translateY(-3px)`;
         });
 
         card.addEventListener('mouseleave', () => {
@@ -2363,7 +2090,7 @@
       });
     }
 
-    // Flying Glowing Orb Animation to Header Cart Icon
+    // Flying Particle Orb to Cart Badge
     function launchFlyingOrb(sourceEl) {
       const targetEl = document.getElementById('headerCartBtn');
       if (!sourceEl || !targetEl) return;
@@ -2373,35 +2100,33 @@
 
       const orb = document.createElement('div');
       orb.style.position = 'fixed';
-      orb.style.left = `${sRect.left + sRect.width / 2 - 8}px`;
-      orb.style.top = `${sRect.top + sRect.height / 2 - 8}px`;
-      orb.style.width = '16px';
-      orb.style.height = '16px';
+      orb.style.left = `${sRect.left + sRect.width / 2 - 7}px`;
+      orb.style.top = `${sRect.top + sRect.height / 2 - 7}px`;
+      orb.style.width = '14px';
+      orb.style.height = '14px';
       orb.style.borderRadius = '9999px';
-      orb.style.background = 'radial-gradient(circle, #22D3EE 0%, #3B82F6 70%)';
-      orb.style.boxShadow = '0 0 18px #22D3EE, 0 0 32px #3B82F6';
+      orb.style.background = 'radial-gradient(circle, #22D3EE 0%, #3B82F6 75%)';
+      orb.style.boxShadow = '0 0 16px #22D3EE';
       orb.style.zIndex = '9999';
       orb.style.pointerEvents = 'none';
-      orb.style.transition = 'all 0.62s cubic-bezier(0.22, 1, 0.36, 1)';
+      orb.style.transition = 'all 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
 
       document.body.appendChild(orb);
 
       requestAnimationFrame(() => {
-        orb.style.left = `${tRect.left + tRect.width / 2 - 6}px`;
-        orb.style.top = `${tRect.top + tRect.height / 2 - 6}px`;
-        orb.style.transform = 'scale(0.45)';
+        orb.style.left = `${tRect.left + tRect.width / 2 - 5}px`;
+        orb.style.top = `${tRect.top + tRect.height / 2 - 5}px`;
+        orb.style.transform = 'scale(0.4)';
         orb.style.opacity = '0.2';
       });
 
       setTimeout(() => {
-        targetEl.classList.add('scale-110');
-        setTimeout(() => targetEl.classList.remove('scale-110'), 180);
         if (orb.parentNode) orb.parentNode.removeChild(orb);
-      }, 630);
+      }, 560);
     }
 
     // ==========================================
-    // 8. CART MANAGEMENT & DRAWER
+    // 7. CART, QUICK COD & LOCALITY CHIPS
     // ==========================================
     function toggleMobileMenu() {
       const menu = document.getElementById('mobileMenu');
@@ -2426,12 +2151,14 @@
     }
 
     function addToCart(productId, btnEl) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
+      const product = state.products.find((p) => p.id === productId);
+      if (!product || !product.inStock) return;
 
+      triggerHaptic(15);
       if (btnEl) launchFlyingOrb(btnEl);
 
-      const variant = state.selectedVariants[product.id] || product.variants[0];
+      const hasVariants = Array.isArray(product.variants) && product.variants.length > 0;
+      const variant = hasVariants ? state.selectedVariants[product.id] || product.variants[0] : '';
       const key = `${product.id}::${variant}`;
       const existing = state.cart.find((item) => item.key === key);
 
@@ -2455,11 +2182,50 @@
       showToast(`Added ${product.name} to COD Cart`);
     }
 
+    // 1-Tap Quick COD: Adds item (if not already present) and immediately opens checkout drawer
+    function quickCODOrder(productId) {
+      const product = state.products.find((p) => p.id === productId);
+      if (!product || !product.inStock) return;
+
+      triggerHaptic(22);
+
+      const hasVariants = Array.isArray(product.variants) && product.variants.length > 0;
+      const variant = hasVariants ? state.selectedVariants[product.id] || product.variants[0] : '';
+      const key = `${product.id}::${variant}`;
+      const existing = state.cart.find((item) => item.key === key);
+
+      if (!existing) {
+        state.cart.push({
+          key,
+          productId: product.id,
+          name: product.name,
+          variant,
+          price: product.price,
+          image: product.image,
+          qty: 1,
+        });
+        saveCartToStorage();
+        renderProducts();
+        renderCart();
+      }
+
+      toggleCartDrawer(true);
+
+      // Focus Customer Name if empty for fastest mobile typing
+      setTimeout(() => {
+        const nameEl = document.getElementById('customerName');
+        if (nameEl && !nameEl.value.trim()) {
+          nameEl.focus();
+        }
+      }, 280);
+    }
+
     function updateCartItemQty(encodedKey, delta, btnEl) {
       const key = decodeURIComponent(encodedKey);
       const index = state.cart.findIndex((item) => item.key === key);
       if (index === -1) return;
 
+      triggerHaptic(12);
       if (delta > 0 && btnEl) launchFlyingOrb(btnEl);
 
       state.cart[index].qty += delta;
@@ -2487,14 +2253,45 @@
       showToast(`Removed ${removedName}`);
     }
 
-    function handleLocalityChange() {
-      const localitySelect = document.getElementById('localitySelect');
-      const addressWrapper = document.getElementById('addressFieldWrapper');
-      if (!localitySelect || !addressWrapper) return;
+    function renderLocalityChips() {
+      const container = document.getElementById('localityChipsGrid');
+      const select = document.getElementById('localitySelect');
+      if (!container || !select) return;
 
-      const isPickup = localitySelect.value.startsWith('Store Pickup');
-      addressWrapper.classList.toggle('hidden', isPickup);
-      renderCart();
+      const currentVal = select.value;
+      container.innerHTML = LOCALITIES.map((loc) => {
+        const active = loc === currentVal;
+        return `
+          <button
+            type="button"
+            onclick="handleLocalityChange('${loc.replace(/'/g, "\\'")}')"
+            class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+              active
+                ? 'bg-cyan-neon text-obsidian font-extrabold'
+                : 'bg-obsidian border border-white/15 text-slate-300 hover:border-cyan-neon/50'
+            }"
+          >
+            ${escapeHtml(loc)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleLocalityChange(newLocality, shouldRenderCart = true) {
+      const select = document.getElementById('localitySelect');
+      const addressWrapper = document.getElementById('addressFieldWrapper');
+      if (select && newLocality) {
+        select.value = newLocality;
+      }
+
+      const activeLocality = select ? select.value : LOCALITIES[0];
+      const isPickup = activeLocality.startsWith('Store Pickup');
+      if (addressWrapper) {
+        addressWrapper.classList.toggle('hidden', isPickup);
+      }
+
+      renderLocalityChips();
+      if (shouldRenderCart) renderCart();
     }
 
     function getCartTotals() {
@@ -2502,7 +2299,7 @@
       const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
       const localitySelect = document.getElementById('localitySelect');
-      const locality = localitySelect ? localitySelect.value : 'Aanchal / Champasari';
+      const locality = localitySelect ? localitySelect.value : LOCALITIES[0];
       const isPickup = locality.startsWith('Store Pickup');
 
       const deliveryFee =
@@ -2531,16 +2328,28 @@
       if (drawerCountText) {
         drawerCountText.textContent = `${totals.totalItems} ${
           totals.totalItems === 1 ? 'item' : 'items'
-        } in cart`;
+        } selected`;
       }
 
-      // Floating Mobile Cart Bar
+      // Persistent Mobile Bottom Cart Bar
       const floatingBar = document.getElementById('mobileFloatingCart');
       if (floatingBar) {
         if (totals.totalItems > 0) {
           floatingBar.classList.remove('hidden');
           document.getElementById('floatingCartCount').textContent = totals.totalItems;
           document.getElementById('floatingCartTotal').textContent = `₹${formatINR(totals.grandTotal)}`;
+
+          const hintEl = document.getElementById('floatingDeliveryHint');
+          if (hintEl) {
+            if (totals.isPickup) {
+              hintEl.textContent = 'Store Pickup at Aanchal, Champasari (FREE)';
+            } else if (totals.deliveryFee === 0) {
+              hintEl.textContent = 'FREE Siliguri COD Delivery unlocked!';
+            } else {
+              const diff = FREE_DELIVERY_THRESHOLD - totals.subtotal;
+              hintEl.textContent = `Add ₹${formatINR(diff)} more for FREE delivery`;
+            }
+          }
         } else {
           floatingBar.classList.add('hidden');
         }
@@ -2588,46 +2397,52 @@
         .map((item) => {
           const lineTotal = item.price * item.qty;
           const encodedKey = encodeURIComponent(item.key);
-          const fallbackImg = `https://placehold.co/120x120/0B1120/22D3EE?text=AE`;
+          const fallbackImg = 'https://placehold.co/120x120/0B1120/22D3EE?text=AE';
 
           return `
-            <div class="bg-obsidian/90 p-3.5 rounded-2xl border border-white/10 flex items-center gap-3">
+            <div class="bg-obsidian/90 p-3 rounded-2xl border border-white/10 flex items-center gap-3">
               <img
-                src="${item.image}"
+                src="${escapeHtml(item.image)}"
                 onerror="this.onerror=null;this.src='${fallbackImg}';"
-                alt="${item.name}"
-                class="w-14 h-14 rounded-xl object-cover bg-space border border-white/10 shrink-0"
+                alt="${escapeHtml(item.name)}"
+                class="w-12 h-12 rounded-xl object-cover bg-space border border-white/10 shrink-0"
               />
               <div class="min-w-0 flex-1">
                 <div class="flex items-start justify-between gap-2">
-                  <h5 class="font-bold text-white text-sm leading-tight truncate">${item.name}</h5>
+                  <h5 class="font-bold text-white text-sm leading-tight truncate">${escapeHtml(item.name)}</h5>
                   <button
                     type="button"
                     onclick="removeCartItem('${encodedKey}')"
                     aria-label="Remove item"
-                    class="text-slate-500 hover:text-red-400 transition-colors cursor-pointer shrink-0"
+                    class="text-slate-500 hover:text-red-400 transition-colors cursor-pointer shrink-0 p-0.5"
                   >
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 </div>
-                <p class="text-[11px] text-slate-400 truncate mt-0.5">${item.variant}</p>
+                ${
+                  item.variant
+                    ? `<p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(item.variant)}</p>`
+                    : ''
+                }
 
                 <div class="flex items-center justify-between mt-2">
                   <div class="inline-flex items-center gap-1.5 bg-space border border-white/15 rounded-lg p-0.5">
                     <button
                       type="button"
                       onclick="updateCartItemQty('${encodedKey}', -1)"
-                      class="w-6 h-6 rounded-md hover:bg-white/10 text-slate-200 flex items-center justify-center cursor-pointer"
+                      aria-label="Decrease quantity"
+                      class="w-7 h-7 rounded-md hover:bg-white/10 text-slate-200 flex items-center justify-center cursor-pointer"
                     >
-                      <i data-lucide="minus" class="w-3 h-3"></i>
+                      <i data-lucide="minus" class="w-3.5 h-3.5"></i>
                     </button>
                     <span class="font-mono min-w-[20px] text-center text-xs font-bold text-cyan-light">${item.qty}</span>
                     <button
                       type="button"
                       onclick="updateCartItemQty('${encodedKey}', 1)"
-                      class="w-6 h-6 rounded-md bg-cyan-neon text-obsidian hover:brightness-110 flex items-center justify-center cursor-pointer"
+                      aria-label="Increase quantity"
+                      class="w-7 h-7 rounded-md bg-cyan-neon text-obsidian hover:brightness-110 flex items-center justify-center cursor-pointer"
                     >
-                      <i data-lucide="plus" class="w-3 h-3"></i>
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
                   <span class="font-mono font-bold text-white text-sm">₹${formatINR(lineTotal)}</span>
@@ -2647,7 +2462,7 @@
     }
 
     // ==========================================
-    // 9. DIRECT WHATSAPP REDIRECT & COD FORMAT
+    // 8. DIRECT WHATSAPP COD CHECKOUT
     // ==========================================
     function redirectToWhatsApp(messageText) {
       const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(messageText)}`;
@@ -2691,33 +2506,39 @@
 
       if (errorEl) errorEl.classList.add('hidden');
 
-      const fullAddress = totals.isPickup
+      // Save customer details in localStorage (`ae_customer_v1`) for returning orders
+      saveCustomerDetails(customerName, totals.locality, rawAddress);
+
+      const formattedAddress = totals.isPickup
         ? 'Store Pickup at Aanchal, Champasari, Siliguri'
         : `${rawAddress}, ${totals.locality}, Siliguri`;
 
-      const deliveryText = totals.isPickup
+      const deliveryLabel = totals.isPickup
         ? 'Store Pickup'
         : totals.deliveryFee === 0
-        ? 'FREE Siliguri COD Delivery'
+        ? 'FREE Siliguri COD'
         : `₹${formatINR(totals.deliveryFee)} Siliguri COD`;
 
       const orderLines = state.cart
         .map((item) => {
           const lineTotal = item.price * item.qty;
-          return `- ${item.name} (${item.variant}) - ${item.qty} - ₹${formatINR(lineTotal)}`;
+          const variantPart = item.variant ? ` (${item.variant})` : '';
+          return `- ${item.name}${variantPart} - ${item.qty} - ₹${formatINR(lineTotal)}`;
         })
         .join('\n');
 
       const message = [
         `*Customer Name* - ${customerName}`,
-        `*Address* - ${fullAddress}`,
+        `*Address* - ${formattedAddress}`,
         `*Order* -`,
         orderLines,
-        `*Delivery* - ${deliveryText}`,
+        `*Delivery* - ${deliveryLabel}`,
         `*Total COD Amount* - *₹${formatINR(totals.grandTotal)}*`,
       ].join('\n');
 
-      // Clear cart, close drawer, and immediately redirect directly to WhatsApp (NO internal modal)
+      triggerHaptic(30);
+
+      // Clear cart (`ae_cart_v4`), close drawer, and immediately redirect to WhatsApp
       state.cart = [];
       saveCartToStorage();
       renderProducts();
@@ -2728,7 +2549,7 @@
     }
 
     // ==========================================
-    // 10. TOAST NOTIFICATIONS
+    // 9. TOAST NOTIFICATIONS
     // ==========================================
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -2739,7 +2560,7 @@
         'pointer-events-auto glass-panel text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-cyanGlow border border-cyan-neon/40 flex items-center gap-2.5 max-w-sm';
       toast.innerHTML = `
         <span class="w-2 h-2 rounded-full bg-emerald-cod shrink-0"></span>
-        <span>${message}</span>
+        <span>${escapeHtml(message)}</span>
       `;
 
       container.appendChild(toast);
@@ -2751,7 +2572,7 @@
         setTimeout(() => {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
         }, 250);
-      }, 2800);
+      }, 2600);
     }
   </script>
 </body>
